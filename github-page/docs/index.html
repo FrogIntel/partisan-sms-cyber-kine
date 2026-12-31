@@ -300,6 +300,8 @@
       <div class="navlinks">
         <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
+        <a href="#encryption">Encryption</a>
+        <a href="#whats-new">Build 4115</a>
         <a href="#showcase">Live showcase</a>
         <a href="#setup">Setup</a>
         <a href="#download">Download</a>
@@ -315,7 +317,7 @@
           <p class="eyebrow">Cyber-Zine Pop Edition · Build 4115</p>
           <h1 id="page-title">P-SMS <span>Cyber-Zine</span></h1>
           <p class="tagline">Private texts. Loud design.</p>
-          <p class="intro">Frog Intel's Cyber-Zine edition of Partisan SMS: encrypted SMS messaging, practical privacy tools, and a bold cut-paper look.</p>
+          <p class="intro">P-SMS is an Android SMS/MMS app. This Frog Intel-maintained Cyber-Zine edition adds optional shared-key encryption, practical privacy controls, and a bold cut-paper look.</p>
           <div class="actions">
             <a class="button" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk">Download the APK</a>
             <a class="button secondary" href="https://t.me/frogintel" target="_blank" rel="noopener noreferrer">Frog Intel on Telegram</a>
@@ -445,16 +447,45 @@
         <p>Core messaging with useful privacy controls and a distinctive visual identity.</p>
       </div>
       <div class="features">
-        <article class="feature"><h3>Encrypted SMS</h3><p>Send encrypted text messages with key exchange by QR code.</p></article>
+        <article class="feature"><h3>Encrypted SMS</h3><p>Optional shared-key encryption for conversations; exchange keys using the in-app QR tools.</p></article>
         <article class="feature"><h3>Private by design</h3><p>App logs stay in app-private storage, Android cloud backup is disabled, and attachments are shared through restricted file access.</p></article>
         <article class="feature"><h3>Demo Mode</h3><p>Show invented conversations in the app and widget without exposing real chats.</p></article>
         <article class="feature"><h3>9 theme packs</h3><p>Choose light or dark Cyber-Zine palettes with cut-paper labels, bold type, and hard shadows.</p></article>
         <article class="feature"><h3>Clipboard timer</h3><p>Clear copied text after 1, 4, or 10 minutes, or turn the timer off. Copied keys are marked sensitive.</p></article>
         <article class="feature"><h3>Custom portraits</h3><p>Pick a profile portrait for a conversation, or reset it to the contact photo or automatic icon.</p></article>
         <article class="feature"><h3>Messages on your schedule</h3><p>Schedule SMS and MMS, keep drafts, and choose recipients from contacts or existing conversations.</p></article>
-        <article class="feature"><h3>Inbox controls</h3><p>Filter conversations, manage spam and blocked senders, and tune notifications per chat.</p></article>
+        <article class="feature"><h3>Spam manager</h3><p>Review and purge spam or missed-call alerts, bulk-block senders, and manage blocked numbers.</p></article>
+        <article class="feature"><h3>Spam rules</h3><p>Sort loan, gambling, sender-name, and missed-call spam for review and cleanup.</p></article>
+        <article class="feature"><h3>Link tracker cleanup</h3><p>Strip common tracking parameters such as UTM tags, fbclid, and gclid while keeping the destination usable.</p></article>
+        <article class="feature"><h3>Inbox controls</h3><p>Filter conversations and tune notifications, previews, and other settings per chat.</p></article>
         <article class="feature"><h3>Home-screen widget</h3><p>Open conversations or compose a message from a widget styled to match your theme.</p></article>
         <article class="feature"><h3>Selective backups</h3><p>Choose which messages and settings to restore. Backup files are not encrypted; encryption keys are never included.</p></article>
+        <article class="feature"><h3>No ads or analytics</h3><p>The distributed APK uses the noAnalytics build variant and contains no advertising.</p></article>
+      </div>
+    </section>
+
+    <section id="encryption" class="wrap" aria-labelledby="encryption-title">
+      <div class="section-heading">
+        <h2 id="encryption-title">How encryption works</h2>
+        <p>Encryption is optional. P-SMS still works as a regular SMS/MMS app; encrypted conversations use a shared key.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><h3>1 · Create a key</h3><p>Open the key screen from the shield badge or from the conversation settings. Use a global key or a key for one conversation.</p></article>
+        <article class="feature"><h3>2 · Share it privately</h3><p>Show your key QR code in person, or use another secure channel. Never send the key itself over ordinary SMS.</p></article>
+        <article class="feature"><h3>3 · Scan and exchange</h3><p>Each person scans the other's key QR code in P-SMS. Both sides need P-SMS or an app compatible with the same encryption format.</p></article>
+      </div>
+      <p class="note"><strong>Important:</strong> only someone with the matching key can read an encrypted message. Without it, the SMS recipient sees scrambled text. Keep a safe copy of keys; backups do not include them.</p>
+    </section>
+
+    <section id="whats-new" class="wrap" aria-labelledby="whats-new-title">
+      <div class="section-heading">
+        <h2 id="whats-new-title">Build 4115 · revision 4</h2>
+        <p>The current Cyber-Zine build adds a selective backup and restore flow alongside the app's messaging and privacy tools.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><h3>Choose backup contents</h3><p>Select messages, drafts, scheduled messages, chat organization and settings, portraits, or blocked numbers.</p></article>
+        <article class="feature"><h3>Restore without duplicates</h3><p>Existing messages are matched and skipped; restored data is merged into the matching conversations.</p></article>
+        <article class="feature"><h3>Know what is not protected</h3><p>Backup files are not encrypted. Encryption keys, reset phrases, and device-specific temporary data are excluded.</p></article>
       </div>
     </section>
 
@@ -480,7 +511,7 @@
       <div class="features">
         <article class="feature"><h3>1 · Install</h3><p>Download the ARM APK below on an Android 5.0+ phone with an ARM processor. Allow installation from your browser or file manager when prompted.</p></article>
         <article class="feature"><h3>2 · Make it your SMS app</h3><p>Open P-SMS, grant the requested SMS and contacts permissions, and accept Android's prompt to set it as the default SMS app. Carrier messaging rates may apply.</p></article>
-        <article class="feature"><h3>3 · Exchange encryption keys</h3><p>Create or open your encryption key in P-SMS. Share your QR code with the other person and scan theirs; use encrypted messaging only after both sides have exchanged keys.</p></article>
+        <article class="feature"><h3>3 · Exchange encryption keys</h3><p>Create or open your encryption key in P-SMS. Share it in person or through another secure channel, then scan the other person's QR code. Never send keys by ordinary SMS.</p></article>
       </div>
       <p class="note"><strong>SMS needs cellular service.</strong> P-SMS sends SMS/MMS through your carrier; it is not an Internet chat service, and it does not work off-grid without a mobile network.</p>
     </section>

@@ -5,7 +5,7 @@
 [![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 [![Total downloads](https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 
-**Private texts. Loud design.** Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. It combines encrypted SMS, privacy controls, and a cut-paper Cyber-Zine look.
+**Private texts. Loud design.** Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. It handles regular SMS/MMS and offers optional shared-key encryption, privacy controls, and a cut-paper Cyber-Zine look.
 
 ## Interactive showcase
 
@@ -27,6 +27,8 @@ These 78 screenshots were extracted from the supplied showcase HTML and grouped 
 - **Nine theme packs:** light and dark Cyber-Zine palettes with bold type and cut-paper styling.
 - **Demo Mode:** display invented conversations in the app and widget.
 - **Messaging tools:** schedule SMS/MMS, keep drafts, filter conversations, and manage spam and blocked senders.
+- **Link cleanup:** remove common tracking parameters without breaking the link.
+- **Ad-free build:** the distributed APK uses the `noAnalytics` build variant and has no ads.
 - **Per-chat controls:** adjust notifications, message previews, and other conversation settings.
 - **Custom portraits and home widget:** personalize conversation icons and launch chats from the home screen.
 - **Clipboard timer:** clear copied text after 1, 4, or 10 minutes; copied keys are marked sensitive.
@@ -38,7 +40,13 @@ These 78 screenshots were extracted from the supplied showcase HTML and grouped 
 1. Download the [ARM APK from Releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk). It supports arm64-v8a and armeabi-v7a devices running Android 5.0 or later.
 2. Open the APK and allow your browser or file manager to install apps if Android asks.
 3. Open P-SMS, grant the requested SMS and contacts permissions, then set it as the default SMS app.
-4. To use encrypted messaging, create or open your key in P-SMS, share your QR code with the other person, and scan theirs. Both people need a compatible Partisan SMS app and exchanged keys.
+4. To use encrypted messaging, create a global key or a key for one conversation, share its QR code in person or over another secure channel, and scan the other person's key. Never send a key over ordinary SMS. Both people need P-SMS or a compatible app using the same encryption format.
+
+Only someone with the matching key can read an encrypted message; anyone else sees scrambled text. Keep a safe copy of your keys: backups do not include them.
+
+## Current build highlights
+
+Build 4115 revision 4 adds selective backups and merge-based restore that skips messages already on the phone. Backup files are **not encrypted**; encryption keys, reset phrases, and device-specific temporary data are excluded.
 
 SMS/MMS uses your carrier and requires cellular service; carrier rates may apply. This APK is a pre-release signed with the Android Debug certificate. It only updates installs signed with that same certificate.
 
