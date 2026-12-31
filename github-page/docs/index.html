@@ -285,6 +285,7 @@
         <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
         <a href="#showcase">Live showcase</a>
+        <a href="#setup">Setup</a>
         <a href="#download">Download</a>
       </div>
     </nav>
@@ -349,11 +350,15 @@
       </div>
       <div class="features">
         <article class="feature"><h3>Encrypted SMS</h3><p>Send encrypted text messages with key exchange by QR code.</p></article>
+        <article class="feature"><h3>Private by design</h3><p>App logs stay in app-private storage, Android cloud backup is disabled, and attachments are shared through restricted file access.</p></article>
         <article class="feature"><h3>Demo Mode</h3><p>Show invented conversations in the app and widget without exposing real chats.</p></article>
-        <article class="feature"><h3>Theme packs</h3><p>Choose from nine dark and light Cyber-Zine theme packs.</p></article>
-        <article class="feature"><h3>Clipboard timer</h3><p>Clear copied text after 1, 4, or 10 minutes, or turn the timer off.</p></article>
-        <article class="feature"><h3>Custom portraits</h3><p>Choose a profile portrait for a conversation or return to its automatic icon.</p></article>
-        <article class="feature"><h3>Scheduling & controls</h3><p>Schedule messages, filter conversations, and manage per-chat notification settings.</p></article>
+        <article class="feature"><h3>9 theme packs</h3><p>Choose light or dark Cyber-Zine palettes with cut-paper labels, bold type, and hard shadows.</p></article>
+        <article class="feature"><h3>Clipboard timer</h3><p>Clear copied text after 1, 4, or 10 minutes, or turn the timer off. Copied keys are marked sensitive.</p></article>
+        <article class="feature"><h3>Custom portraits</h3><p>Pick a profile portrait for a conversation, or reset it to the contact photo or automatic icon.</p></article>
+        <article class="feature"><h3>Messages on your schedule</h3><p>Schedule SMS and MMS, keep drafts, and choose recipients from contacts or existing conversations.</p></article>
+        <article class="feature"><h3>Inbox controls</h3><p>Filter conversations, manage spam and blocked senders, and tune notifications per chat.</p></article>
+        <article class="feature"><h3>Home-screen widget</h3><p>Open conversations or compose a message from a widget styled to match your theme.</p></article>
+        <article class="feature"><h3>Selective backups</h3><p>Choose which messages and settings to restore. Backup files are not encrypted; encryption keys are never included.</p></article>
       </div>
     </section>
 
@@ -371,6 +376,19 @@
       </div>
     </section>
 
+    <section id="setup" class="wrap" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <h2 id="setup-title">Set it up</h2>
+        <p>Start with regular SMS, then set up encryption if you and your recipient both use a compatible Partisan SMS app.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><h3>1 · Install</h3><p>Download the ARM APK below on an Android 5.0+ phone with an ARM processor. Allow installation from your browser or file manager when prompted.</p></article>
+        <article class="feature"><h3>2 · Make it your SMS app</h3><p>Open P-SMS, grant the requested SMS and contacts permissions, and accept Android's prompt to set it as the default SMS app. Carrier messaging rates may apply.</p></article>
+        <article class="feature"><h3>3 · Exchange encryption keys</h3><p>Create or open your encryption key in P-SMS. Share your QR code with the other person and scan theirs; use encrypted messaging only after both sides have exchanged keys.</p></article>
+      </div>
+      <p class="note"><strong>SMS needs cellular service.</strong> P-SMS sends SMS/MMS through your carrier; it is not an Internet chat service, and it does not work off-grid without a mobile network.</p>
+    </section>
+
     <section id="download" class="wrap" aria-labelledby="download-title">
       <div class="section-heading">
         <h2 id="download-title">Get P-SMS</h2>
@@ -381,14 +399,19 @@
           <h3>Install the APK</h3>
           <ol>
             <li><a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk">Download the ARM release APK</a>.</li>
-            <li>Open the APK on your phone and allow your browser or file manager to install apps if Android asks.</li>
-            <li>Open P-SMS and set it as your default SMS app to send and receive messages.</li>
+            <li>Install it over an earlier Cyber-Zine build only if that build uses the same signing certificate.</li>
+            <li>Follow the <a href="#setup">first-run setup</a> above.</li>
           </ol>
           <p class="note"><strong>Pre-release signing:</strong> this APK uses the Android Debug certificate and only updates installations signed with the same certificate.</p>
         </article>
         <article class="install-card">
           <h3>Build from source</h3>
-          <p>Source code, build notes, and the GNU GPL v3.0 license are available in the repository.</p>
+          <p>Requires JDK 11, Android SDK platform 29, and Android build tools. Clone the public repository, then run:</p>
+          <pre><code>git clone https://github.com/FrogIntel/partisan-sms-cyber-kine.git
+cd partisan-sms-cyber-kine
+echo "sdk.dir=$ANDROID_HOME" &gt; local.properties
+./gradlew :presentation:assembleNoAnalyticsDebug</code></pre>
+          <p>The APK is created under <code>presentation/build/outputs/apk/noAnalytics/debug/</code>. Source code and the GNU GPL v3.0 license are in the repository.</p>
           <a class="button secondary" href="https://github.com/FrogIntel/partisan-sms-cyber-kine">View the source repository</a>
         </article>
       </div>

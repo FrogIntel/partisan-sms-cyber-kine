@@ -62,6 +62,10 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 APKs are written to `presentation/build/outputs/apk/noAnalytics/`. The release APK must be signed before it can be installed.
 
+## Publish this page with GitHub Pages
+
+The site files are in `github-page/docs/`. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, then push to `main` or run the **Deploy GitHub Pages** workflow manually. The site will be published at `https://frogintel.github.io/partisan-sms-cyber-kine/`.
+
 ## Maintainer and contact
 
 Maintained by Frog Intel: [t.me/frogintel](https://t.me/frogintel).
