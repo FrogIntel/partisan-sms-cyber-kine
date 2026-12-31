@@ -111,7 +111,7 @@
       box-shadow: var(--shadow);
       transform: rotate(4deg);
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 16px; }
     .button {
       display: inline-flex;
       align-items: center;
@@ -127,8 +127,7 @@
     }
     .button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
     .button.secondary { background: var(--card); }
-    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-    .badges img { height: 25px; }
+    .release-note { margin: 0 auto; text-align: center; }
     .fineprint { max-width: 800px; color: var(--muted); font-size: 13px; }
 
     section { padding: 42px 0; scroll-margin-top: 90px; }
@@ -318,18 +317,12 @@
           <h1 id="page-title">P-SMS <span>Cyber-Zine</span></h1>
           <p class="tagline">Private texts. Loud design.</p>
           <p class="intro">P-SMS is an Android SMS/MMS app. This Frog Intel-maintained Cyber-Zine edition adds optional shared-key encryption, practical privacy controls, and a bold cut-paper look.</p>
-          <div class="actions">
-            <a class="button" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk">Download the APK</a>
+          <div class="actions release-actions" aria-label="Release and downloads">
+            <a class="button secondary" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4">Release &amp; download count</a>
+            <a class="button" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk">Download ARM APK</a>
             <a class="button secondary" href="https://t.me/frogintel" target="_blank" rel="noopener noreferrer">Frog Intel on Telegram</a>
           </div>
-          <div class="badges" aria-label="Release information">
-            <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases" aria-label="View releases">
-              <img src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&amp;label=release" alt="Latest release">
-            </a>
-            <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases" aria-label="View release downloads">
-              <img src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads" alt="Total downloads">
-            </a>
-          </div>
+          <p class="fineprint release-note">GitHub displays live download counts beside the release asset.</p>
           <p class="fineprint">Version 4.1.0_CyberKine · build 4115 · revision 4. The supplied APK is a pre-release signed with the Android Debug certificate; updates require the same signing key.</p>
         </div>
         <img class="hero-icon" src="assets/app-icon.png" alt="P-SMS app icon">
