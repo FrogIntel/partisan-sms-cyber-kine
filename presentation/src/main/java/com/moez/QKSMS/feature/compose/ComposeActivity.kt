@@ -1,0 +1,672 @@
+/*
+ * Copyright (C) 2017 Moez Bhatti <moez.bhatti@gmail.com>
+ *
+ * This file is part of QKSMS.
+ *
+ * QKSMS is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * QKSMS is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package com.moez.QKSMS.feature.compose
+
+import android.Manifest
+import com.moez.QKSMS.common.util.extensions.setZinePressFeedback
+import com.moez.QKSMS.common.widget.ZineUi
+import android.animation.LayoutTransition
+import android.app.Activity
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
+import android.content.ContentValues
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.ContactsContract
+import android.provider.MediaStore
+import android.text.format.DateFormat
+import android.view.Menu
+import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat
+import androidx.core.view.inputmethod.EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING
+import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProviders
+import com.google.android.flexbox.FlexboxLayoutManager
+import com.google.android.material.snackbar.Snackbar
+import com.jakewharton.rxbinding2.view.clicks
+import com.jakewharton.rxbinding2.widget.textChanges
+import com.moez.QKSMS.R
+import com.moez.QKSMS.common.Navigator
+import com.moez.QKSMS.common.base.QkThemedActivity
+import com.moez.QKSMS.common.util.DateFormatter
+import com.moez.QKSMS.common.util.extensions.autoScrollToStart
+import com.moez.QKSMS.common.util.extensions.hideKeyboard
+import com.moez.QKSMS.common.util.extensions.resolveThemeColor
+import com.moez.QKSMS.common.util.extensions.showKeyboard
+import com.moez.QKSMS.common.util.extensions.scrapViews
+import com.moez.QKSMS.common.util.extensions.setBackgroundTint
+import com.moez.QKSMS.common.util.extensions.setTint
+import com.moez.QKSMS.common.util.extensions.setVisible
+import com.moez.QKSMS.util.MmsDownloadTrigger
+import com.moez.QKSMS.common.util.extensions.showKeyboard
+import com.moez.QKSMS.feature.compose.editing.ChipsAdapter
+import com.moez.QKSMS.feature.contacts.ContactsActivity
+import com.moez.QKSMS.feature.keysettings.KeySettingsActivity
+import com.moez.QKSMS.feature.keysettings.KeySettingsController
+import com.moez.QKSMS.model.Attachment
+import com.moez.QKSMS.model.Conversation
+import com.moez.QKSMS.model.Message
+import com.moez.QKSMS.model.Recipient
+import com.uber.autodispose.android.lifecycle.scope
+import com.uber.autodispose.autoDisposable
+import dagger.android.AndroidInjection
+import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.subjects.PublishSubject
+import io.reactivex.subjects.Subject
+import kotlinx.android.synthetic.main.compose_activity.attach
+import kotlinx.android.synthetic.main.compose_activity.attaching
+import kotlinx.android.synthetic.main.compose_activity.attachingBackground
+import kotlinx.android.synthetic.main.compose_activity.attachments
+import kotlinx.android.synthetic.main.compose_activity.blockedBanner
+import kotlinx.android.synthetic.main.compose_activity.blockedBannerAction
+import kotlinx.android.synthetic.main.compose_activity.camera
+import kotlinx.android.synthetic.main.compose_activity.cameraLabel
+import kotlinx.android.synthetic.main.compose_activity.chips
+import kotlinx.android.synthetic.main.compose_activity.composeBar
+import kotlinx.android.synthetic.main.compose_activity.contact
+import kotlinx.android.synthetic.main.compose_activity.contactLabel
+import kotlinx.android.synthetic.main.compose_activity.contentView
+import kotlinx.android.synthetic.main.compose_activity.counter
+import kotlinx.android.synthetic.main.compose_activity.gallery
+import kotlinx.android.synthetic.main.compose_activity.galleryLabel
+import kotlinx.android.synthetic.main.compose_activity.loading
+import kotlinx.android.synthetic.main.compose_activity.message
+import kotlinx.android.synthetic.main.compose_activity.messageBackground
+import kotlinx.android.synthetic.main.compose_activity.messageList
+import kotlinx.android.synthetic.main.compose_activity.messagesEmpty
+import kotlinx.android.synthetic.main.compose_activity.schedule
+import kotlinx.android.synthetic.main.compose_activity.scheduleLabel
+import kotlinx.android.synthetic.main.compose_activity.searchInput
+import kotlinx.android.synthetic.main.compose_activity.scheduledCancel
+import kotlinx.android.synthetic.main.compose_activity.scheduledGroup
+import kotlinx.android.synthetic.main.compose_activity.scheduledTime
+import kotlinx.android.synthetic.main.compose_activity.send
+import kotlinx.android.synthetic.main.compose_activity.sendIcon
+import kotlinx.android.synthetic.main.compose_activity.sendLabel
+import kotlinx.android.synthetic.main.compose_activity.sendAsGroup
+import kotlinx.android.synthetic.main.compose_activity.sendAsGroupBackground
+import kotlinx.android.synthetic.main.compose_activity.sendAsGroupSwitch
+import kotlinx.android.synthetic.main.compose_activity.sim
+import kotlinx.android.synthetic.main.compose_activity.simIndex
+import kotlinx.android.synthetic.main.compose_activity.toolbar
+import kotlinx.android.synthetic.main.compose_activity.toolbarSubtitle
+import kotlinx.android.synthetic.main.compose_activity.toolbarTitle
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import javax.inject.Inject
+
+class ComposeActivity : QkThemedActivity(), ComposeView {
+
+    companion object {
+        private const val SelectContactRequestCode = 0
+        private const val TakePhotoRequestCode = 1
+        private const val AttachPhotoRequestCode = 2
+        private const val AttachContactRequestCode = 3
+        private const val SetEncryptionKeyRequestCode = 202
+
+        private const val CameraDestinationKey = "camera_destination"
+    }
+
+    @Inject lateinit var attachmentAdapter: AttachmentAdapter
+    @Inject lateinit var chipsAdapter: ChipsAdapter
+    @Inject lateinit var dateFormatter: DateFormatter
+    @Inject lateinit var messageAdapter: MessagesAdapter
+    @Inject lateinit var navigator: Navigator
+    @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
+
+    override val activityVisibleIntent: Subject<Boolean> = PublishSubject.create()
+    override val chipsSelectedIntent: Subject<HashMap<String, String?>> = PublishSubject.create()
+    override val chipDeletedIntent: Subject<Recipient> by lazy { chipsAdapter.chipDeleted }
+    override val menuReadyIntent: Observable<Unit> = menu.map { Unit }
+    override val optionsItemIntent: Subject<Int> = PublishSubject.create()
+    override val sendAsGroupIntent by lazy { sendAsGroupBackground.clicks() }
+    override val messageClickIntent: Subject<Long> by lazy { messageAdapter.clicks }
+    override val messagePartClickIntent: Subject<Long> by lazy { messageAdapter.partClicks }
+    override val messagesSelectedIntent by lazy { messageAdapter.selectionChanges }
+    override val cancelSendingIntent: Subject<Long> by lazy { messageAdapter.cancelSending }
+    override val attachmentDeletedIntent: Subject<Attachment> by lazy { attachmentAdapter.attachmentDeleted }
+    override val textChangedIntent by lazy { message.textChanges() }
+    override val attachIntent by lazy { Observable.merge(attach.clicks(), attachingBackground.clicks()) }
+    override val cameraIntent by lazy { Observable.merge(camera.clicks(), cameraLabel.clicks()) }
+    override val galleryIntent by lazy { Observable.merge(gallery.clicks(), galleryLabel.clicks()) }
+    override val scheduleIntent by lazy { Observable.merge(schedule.clicks(), scheduleLabel.clicks()) }
+    override val attachContactIntent by lazy { Observable.merge(contact.clicks(), contactLabel.clicks()) }
+    override val attachmentSelectedIntent: Subject<Uri> = PublishSubject.create()
+    override val contactSelectedIntent: Subject<Uri> = PublishSubject.create()
+    override val inputContentIntent by lazy { message.inputContentSelected }
+    override val scheduleSelectedIntent: Subject<Long> = PublishSubject.create()
+    override val changeSimIntent by lazy { sim.clicks() }
+    override val scheduleCancelIntent by lazy { scheduledCancel.clicks() }
+    override val sendIntent: Observable<Unit> by lazy {
+        val clicks = PublishSubject.create<Unit>()
+        setUpSendHold(clicks)
+        Observable.merge(send.clicks().filter { !suppressSendClick }.doOnNext { suppressSendClick = false }, clicks)
+    }
+    private var suppressSendClick = false
+
+    /**
+     * Press and hold the send button: it turns into a timer, and letting go opens the
+     * scheduled-message time picker. A normal tap still sends.
+     */
+    private fun setUpSendHold(taps: PublishSubject<Unit>) {
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        var held = false
+        val showTimer = Runnable {
+            held = true
+            sendIcon.setImageResource(R.drawable.ic_av_timer_black_24dp)
+            send.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+        }
+        send.setOnTouchListener { v, event ->
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    held = false
+                    v.isPressed = true
+                    handler.postDelayed(showTimer, android.view.ViewConfiguration.getLongPressTimeout().toLong())
+                    true
+                }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    if (event.x < 0 || event.y < 0 || event.x > v.width || event.y > v.height) {
+                        handler.removeCallbacks(showTimer)
+                        if (held) sendIcon.setImageResource(R.drawable.ic_arrow_forward_black_24dp)
+                        held = false
+                        v.isPressed = false
+                    }
+                    true
+                }
+                android.view.MotionEvent.ACTION_UP -> {
+                    handler.removeCallbacks(showTimer)
+                    v.isPressed = false
+                    if (held) {
+                        held = false
+                        sendIcon.setImageResource(R.drawable.ic_arrow_forward_black_24dp)
+                        if (v.isEnabled) openSchedulePicker()
+                    } else if (v.isEnabled) {
+                        taps.onNext(Unit)
+                    }
+                    true
+                }
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    handler.removeCallbacks(showTimer)
+                    held = false
+                    v.isPressed = false
+                    sendIcon.setImageResource(R.drawable.ic_arrow_forward_black_24dp)
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+    override val viewQksmsPlusIntent: Subject<Unit> = PublishSubject.create()
+    override val backPressedIntent: Subject<Unit> = PublishSubject.create()
+    override val encryptionKeySetIntent: Subject<Unit> = PublishSubject.create()
+    override val searchQueryIntent: Subject<String> = PublishSubject.create()
+    override val searchClosedIntent: Subject<Unit> = PublishSubject.create()
+    override val unblockIntent by lazy { blockedBannerAction.clicks() }
+
+    private val viewModel by lazy { ViewModelProviders.of(this, viewModelFactory)[ComposeViewModel::class.java] }
+
+    private var cameraDestination: Uri? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        AndroidInjection.inject(this)
+        super.onCreate(savedInstanceState)
+        // Demo Mode (F5): notifications, shortcuts, share targets, shares and sms: links must not
+        // open a real chat. Go to the main screen, which shows the demo inbox.
+        if (prefs.demoMode.get()) {
+            startActivity(Intent(this, com.moez.QKSMS.feature.main.MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+            finish()
+            return
+        }
+        setContentView(R.layout.compose_activity)
+        send.setZinePressFeedback()
+        showBackButton(true)
+        viewModel.bindView(this)
+
+        contentView.layoutTransition = LayoutTransition().apply {
+            disableTransitionType(LayoutTransition.CHANGING)
+        }
+
+        chipsAdapter.view = chips
+
+        chips.itemAnimator = null
+        chips.layoutManager = FlexboxLayoutManager(this)
+
+        messageAdapter.autoScrollToStart(messageList)
+        messageAdapter.emptyView = messagesEmpty
+
+        messageList.setHasFixedSize(true)
+        messageList.adapter = messageAdapter
+
+        attachments.adapter = attachmentAdapter
+
+        message.supportsInputContent = true
+
+        theme
+            .doOnNext { loading.setTint(colors.themePack().readable(it.theme)) }
+            // Cyber-Zine Pop: attach stays hot-magenta with black + icon
+            .doOnNext {
+                toolbarTitle.setBackgroundResource(R.drawable.cz_9_slab_tintable)
+                toolbarTitle.setBackgroundTint(it.theme)
+                toolbarTitle.setTextColor(it.textPrimary)
+            }
+            .doOnNext { send.setBackgroundTint(it.theme) }
+            .doOnNext { sendIcon.setTint(it.textPrimary) }
+            .doOnNext { sendLabel.setTextColor(it.textPrimary) }
+            .doOnNext { messageAdapter.theme = it; messageAdapter.notifyDataSetChanged() }
+            .autoDisposable(scope())
+            .subscribe()
+
+        searchInput.textChanges()
+            .skip(1)
+            .subscribe { searchQueryIntent.onNext(it.toString()) }
+
+        window.callback = ComposeWindowCallback(window.callback, this)
+
+        // These theme attributes don't apply themselves on API 21
+        if (Build.VERSION.SDK_INT <= 22) {
+            // Cyber-Zine Pop: keep cz_input_box border intact
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        activityVisibleIntent.onNext(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        activityVisibleIntent.onNext(false)
+    }
+
+    override fun render(state: ComposeState) {
+        if (state.hasError) {
+            finish()
+            return
+        }
+
+        threadId.onNext(state.threadId)
+
+        title = when {
+            state.selectedMessages > 0 -> getString(R.string.compose_title_selected, state.selectedMessages)
+            state.query.isNotEmpty() -> state.query
+            else -> state.conversationtitle
+        }
+
+        toolbarSubtitle.setVisible(state.query.isNotEmpty())
+        toolbarSubtitle.text = getString(R.string.compose_subtitle_results, state.searchSelectionPosition,
+            state.searchResults)
+
+        toolbarTitle.setVisible(!state.editingMode)
+        chips.setVisible(state.editingMode)
+        composeBar.setVisible(!state.loading)
+
+        // Don't set the adapters unless needed
+        if (state.editingMode && chips.adapter == null) chips.adapter = chipsAdapter
+
+        toolbar.menu.findItem(R.id.add)?.isVisible = state.editingMode
+        toolbar.menu.findItem(R.id.call)?.isVisible = !state.editingMode && state.selectedMessages == 0
+                && state.query.isEmpty()
+        toolbar.menu.findItem(R.id.info)?.isVisible = !state.editingMode && state.selectedMessages == 0
+                && state.query.isEmpty()
+        toolbar.menu.findItem(R.id.copy)?.isVisible = !state.editingMode && state.selectedMessages > 0
+        toolbar.menu.findItem(R.id.details)?.isVisible = !state.editingMode && state.selectedMessages == 1
+        toolbar.menu.findItem(R.id.delete)?.isVisible = !state.editingMode && state.selectedMessages > 0
+        toolbar.menu.findItem(R.id.forward)?.isVisible = !state.editingMode && state.selectedMessages == 1
+        toolbar.menu.findItem(R.id.previous)?.isVisible = state.selectedMessages == 0 && state.query.isNotEmpty()
+        toolbar.menu.findItem(R.id.next)?.isVisible = state.selectedMessages == 0 && state.query.isNotEmpty()
+        toolbar.menu.findItem(R.id.clear)?.isVisible = state.selectedMessages == 0 && state.query.isNotEmpty()
+        toolbar.menu.findItem(R.id.encrypted)?.isVisible = state.encryptionEnabled && state.selectedMessages == 0
+        toolbar.menu.findItem(R.id.raw)?.isVisible = !state.encryptionEnabled && state.selectedMessages == 0
+        toolbar.menu.findItem(R.id.search)?.isVisible = state.query.isEmpty() && state.selectedMessages == 0
+        toolbar.menu.findItem(R.id.downloadMms)?.isVisible = !state.editingMode &&
+                state.selectedMessages == 0 && state.hasUndownloadedMms
+
+        chipsAdapter.data = state.selectedChips
+
+        loading.setVisible(state.loading)
+
+        sendAsGroup.setVisible(state.editingMode && state.selectedChips.size >= 2)
+        sendAsGroupSwitch.isChecked = state.sendAsGroup
+
+        blockedBanner.setVisible(state.blocked && !state.editingMode)
+        messageList.setVisible(!state.editingMode || state.sendAsGroup || state.selectedChips.size == 1)
+        messageAdapter.encryptionKey.onNext(state.encryptionKey ?: "")
+        messageAdapter.data = state.messages
+        messageAdapter.highlight = state.searchSelectionId
+
+        scheduledGroup.isVisible = state.scheduled != 0L
+        scheduledTime.text = dateFormatter.getScheduledTimestamp(state.scheduled)
+
+        val hasMedia = state.messages?.second?.any { m -> m.isMms() && m.attachmentType != Message.AttachmentType.TEXT } ?: false
+        attachments.setVisible(state.attachments.isNotEmpty() || hasMedia)
+        attachmentAdapter.data = state.attachments
+
+        attach.animate().rotation(if (state.attaching) 135f else 0f).start()
+        attaching.isVisible = state.attaching
+
+        counter.text = state.remaining
+        counter.setVisible(counter.text.isNotBlank())
+
+        sim.setVisible(state.subscription != null)
+        sim.contentDescription = getString(R.string.compose_sim_cd, state.subscription?.displayName)
+        simIndex.text = state.subscription?.simSlotIndex?.plus(1)?.toString()
+
+        send.isEnabled = state.canSend
+        send.alpha = if (state.canSend) 1f else 0.45f
+
+        if (state.encryptionEnabled) {
+            message.imeOptions = message.imeOptions or IME_FLAG_NO_PERSONALIZED_LEARNING
+        } else {
+            message.imeOptions = message.imeOptions and IME_FLAG_NO_PERSONALIZED_LEARNING.inv()
+        }
+    }
+
+    override fun clearSelection() = messageAdapter.clearSelection()
+
+    override fun showSystemCopyKept(isDefaultSms: Boolean) {
+        val message = if (isDefaultSms) R.string.compose_delete_kept else R.string.compose_delete_kept_not_default
+        Snackbar.make(messageList, message, 12000)
+                .setAction(R.string.compose_delete_kept_fix) {
+                    // Asking for a role we already hold does nothing, so send the user to the
+                    // system screen where re-selecting P-SMS makes Android re-grant write access
+                    if (isDefaultSms) {
+                        try {
+                            startActivity(Intent(android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+                        } catch (e: android.content.ActivityNotFoundException) {
+                            navigator.showDefaultSmsDialog(this)
+                        }
+                    } else {
+                        navigator.showDefaultSmsDialog(this)
+                    }
+                }
+                .show()
+    }
+
+    override fun showDetails(details: String) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.compose_details_title)
+            .setMessage(details)
+            .setCancelable(true)
+            .show()
+    }
+
+    override fun requestDefaultSms() {
+        navigator.showDefaultSmsDialog(this)
+    }
+
+    override fun requestStoragePermission() {
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), 0)
+    }
+
+    override fun requestSmsPermission() {
+        ActivityCompat.requestPermissions(this, arrayOf(
+            Manifest.permission.READ_SMS,
+            Manifest.permission.SEND_SMS), 0)
+    }
+
+    /** Opens the calendar, then the clock, for scheduling. Used by the schedule button and by holding send. */
+    private fun openSchedulePicker() {
+        requestDatePicker()
+    }
+
+    override fun requestDatePicker() {
+        val calendar = Calendar.getInstance()
+        DatePickerDialog(this, DatePickerDialog.OnDateSetListener { _, year, month, day ->
+            TimePickerDialog(this, TimePickerDialog.OnTimeSetListener { _, hour, minute ->
+                calendar.set(Calendar.YEAR, year)
+                calendar.set(Calendar.MONTH, month)
+                calendar.set(Calendar.DAY_OF_MONTH, day)
+                calendar.set(Calendar.HOUR_OF_DAY, hour)
+                calendar.set(Calendar.MINUTE, minute)
+                scheduleSelectedIntent.onNext(calendar.timeInMillis)
+            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), DateFormat.is24HourFormat(this))
+                .show()
+        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show()
+
+        // On some devices, the keyboard can cover the date picker
+        message.hideKeyboard()
+    }
+
+    override fun requestContact() {
+        val intent = Intent(Intent.ACTION_PICK)
+            .setType(ContactsContract.CommonDataKinds.Phone.CONTENT_TYPE)
+
+        startActivityForResult(Intent.createChooser(intent, null), AttachContactRequestCode)
+    }
+
+    override fun showContacts(sharing: Boolean, chips: List<Recipient>) {
+        message.hideKeyboard()
+        val serialized = HashMap(chips.associate { chip -> chip.address to chip.contact?.lookupKey })
+        val intent = Intent(this, ContactsActivity::class.java)
+            .putExtra(ContactsActivity.SharingKey, sharing)
+            .putExtra(ContactsActivity.ChipsKey, serialized)
+        startActivityForResult(intent, SelectContactRequestCode)
+    }
+
+    override fun themeChanged() {
+        messageList.scrapViews()
+    }
+
+    override fun showKeyboard() {
+        message.postDelayed({
+            message.showKeyboard()
+        }, 200)
+    }
+
+    override fun requestCamera() {
+        cameraDestination = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+            .let { timestamp -> ContentValues().apply { put(MediaStore.Images.Media.TITLE, timestamp) } }
+            .let { cv -> contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) }
+
+        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            .putExtra(MediaStore.EXTRA_OUTPUT, cameraDestination)
+        startActivityForResult(Intent.createChooser(intent, null), TakePhotoRequestCode)
+    }
+
+    override fun requestGallery() {
+        val intent = Intent(Intent.ACTION_PICK)
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+            .addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+            .putExtra(Intent.EXTRA_LOCAL_ONLY, false)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .setType("image/*")
+        startActivityForResult(Intent.createChooser(intent, null), AttachPhotoRequestCode)
+    }
+
+    override fun setDraft(draft: String) {
+        message.setText(draft)
+        message.setSelection(draft.length)
+    }
+
+    override fun scrollToMessage(id: Long) {
+        messageAdapter.data?.second
+            ?.indexOfLast { message -> message.id == id }
+            ?.takeIf { position -> position != -1 }
+            ?.let(messageList::scrollToPosition)
+    }
+
+    override fun showQksmsPlusSnackbar(message: Int) {
+        Snackbar.make(contentView, message, Snackbar.LENGTH_LONG).run {
+            setAction(R.string.button_more) { viewQksmsPlusIntent.onNext(Unit) }
+            setActionTextColor(colors.theme().theme)
+            show()
+        }
+    }
+
+    override fun onPostCreate(savedInstanceState: android.os.Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        io.reactivex.rxkotlin.Observables.combineLatest(menu, theme) { m, accent -> m to accent }
+                .autoDisposable(scope(androidx.lifecycle.Lifecycle.Event.ON_DESTROY))
+                .subscribe { (m, accent) -> applyZineToolbarIcons(m, accent) }
+        theme.autoDisposable(scope(androidx.lifecycle.Lifecycle.Event.ON_DESTROY))
+                .subscribe { accent -> toolbar?.overflowIcon = zineToolbarBadge(R.drawable.ic_zine_overflow, accent, accentBg = false) }
+    }
+
+    override fun getUntintedMenuItems(): List<Int> {
+        return listOf(R.id.call, R.id.encrypted, R.id.raw, R.id.info, R.id.search, R.id.add)
+    }
+
+    private fun applyZineToolbarIcons(m: Menu, accent: com.moez.QKSMS.common.util.Colors.Theme) {
+        m.findItem(R.id.call)?.icon = zineToolbarBadge(R.drawable.ic_zine_call, accent, accentBg = true)
+        m.findItem(R.id.encrypted)?.icon = zineToolbarBadge(R.drawable.ic_zine_lock, accent, accentBg = true)
+        m.findItem(R.id.raw)?.icon = zineToolbarBadge(R.drawable.ic_zine_lock_open, accent, accentBg = false)
+        m.findItem(R.id.info)?.icon = zineToolbarBadge(R.drawable.ic_zine_info, accent, accentBg = false)
+        m.findItem(R.id.search)?.icon = zineToolbarBadge(R.drawable.ic_zine_search, accent, accentBg = false)
+        m.findItem(R.id.add)?.icon = zineToolbarBadge(R.drawable.ic_person_add_black_24dp, accent, accentBg = false)
+        toolbar?.overflowIcon = zineToolbarBadge(R.drawable.ic_zine_overflow, accent, accentBg = false)
+    }
+
+    /** Chunky Cyber-Zine sticker badge for chat top bar icons, matching light and dark theme packs. */
+    private fun zineToolbarBadge(iconRes: Int, accent: com.moez.QKSMS.common.util.Colors.Theme, accentBg: Boolean): android.graphics.drawable.Drawable {
+        val d = resources.displayMetrics.density
+        fun dp(v: Float) = (v * d).toInt().coerceAtLeast(1)
+        val pack = colors.themePack()
+        val inkBorder = if (pack.dark) 0xFFF2F0E6.toInt() else 0xFF0B0B0B.toInt()
+        val shadowColor = if (pack.dark) 0xCC000000.toInt() else 0xFF0B0B0B.toInt()
+        val plateBg = if (accentBg) accent.theme else if (pack.dark) pack.surface else 0xFFFFFDF6.toInt()
+        val glyphTint = when {
+            accentBg -> accent.textPrimary
+            iconRes == R.drawable.ic_zine_info || iconRes == R.drawable.ic_zine_search -> pack.readable(accent.theme)
+            else -> pack.textPrimary
+        }
+
+        val radius = 6f * d
+        val shadow = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = radius
+            setColor(shadowColor)
+        }
+        val plate = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = radius
+            setColor(plateBg)
+            setStroke(dp(1.8f), inkBorder)
+        }
+        val glyph = androidx.core.content.ContextCompat.getDrawable(this, iconRes)?.mutate()?.apply {
+            setTint(glyphTint)
+        } ?: android.graphics.drawable.ColorDrawable(0)
+
+        val size = dp(32f)
+        val off = dp(2f)
+        val pad = dp(6f)
+        return android.graphics.drawable.LayerDrawable(arrayOf(shadow, plate, glyph)).apply {
+            setLayerInset(0, off, off, 0, 0)
+            setLayerInset(1, 0, 0, off, off)
+            setLayerInset(2, pad, pad, pad + off, pad + off)
+            setBounds(0, 0, size, size)
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.compose, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.search -> showSearchBar()
+            R.id.clear -> hideSearchBar()
+            R.id.downloadMms -> MmsDownloadTrigger.downloadPending(this)
+            // One tap from the toolbar now, and there is no undo, so ask first
+            R.id.delete -> ZineUi(this, colors).confirm("DELETE?", "The selected messages will be removed for good.", "DELETE") {
+                optionsItemIntent.onNext(item.itemId)
+            }
+            else -> optionsItemIntent.onNext(item.itemId)
+        }
+        return true
+    }
+
+    private fun showSearchBar() {
+        searchInput.setVisible(true)
+        searchInput.text?.clear()
+        searchInput.showKeyboard()
+        toolbarTitle.setVisible(false)
+        toolbarSubtitle.setVisible(false)
+    }
+
+    private fun hideSearchBar() {
+        searchInput.setVisible(false)
+        searchInput.text?.clear()
+        searchInput.hideKeyboard()
+        searchClosedIntent.onNext(Unit)
+    }
+
+    override fun getColoredMenuItems(): List<Int> {
+        return super.getColoredMenuItems() + R.id.call
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        when {
+            requestCode == SelectContactRequestCode -> {
+                chipsSelectedIntent.onNext(data?.getSerializableExtra(ContactsActivity.ChipsKey)
+                    ?.let { serializable -> serializable as? HashMap<String, String?> }
+                    ?: hashMapOf())
+            }
+            requestCode == TakePhotoRequestCode && resultCode == Activity.RESULT_OK -> {
+                cameraDestination?.let(attachmentSelectedIntent::onNext)
+            }
+            requestCode == AttachPhotoRequestCode && resultCode == Activity.RESULT_OK -> {
+                data?.clipData?.itemCount
+                    ?.let { count -> 0 until count }
+                    ?.mapNotNull { i -> data.clipData?.getItemAt(i)?.uri }
+                    ?.forEach(attachmentSelectedIntent::onNext)
+                    ?: data?.data?.let(attachmentSelectedIntent::onNext)
+            }
+            requestCode == AttachContactRequestCode && resultCode == Activity.RESULT_OK -> {
+                data?.data?.let(contactSelectedIntent::onNext)
+            }
+            requestCode == SetEncryptionKeyRequestCode && resultCode == Activity.RESULT_OK -> {
+                data?.getStringExtra(KeySettingsController.EncryptionKeyKey)?.let {
+                    encryptionKeySetIntent.onNext(Unit)
+                }
+            }
+            else -> super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putParcelable(CameraDestinationKey, cameraDestination)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle?) {
+        cameraDestination = savedInstanceState?.getParcelable(CameraDestinationKey)
+        super.onRestoreInstanceState(savedInstanceState)
+    }
+
+    override fun onBackPressed() = backPressedIntent.onNext(Unit)
+
+    override fun showEncryptionKeySettings(conversation: Conversation) {
+        (threadId as BehaviorSubject?)?.value?.let { threadId ->
+            if (threadId != 0L) {
+                val intent = Intent(this, KeySettingsActivity::class.java)
+                    .putExtra("threadId", threadId)
+                startActivityForResult(intent, SetEncryptionKeyRequestCode)
+            }
+        }
+    }
+}

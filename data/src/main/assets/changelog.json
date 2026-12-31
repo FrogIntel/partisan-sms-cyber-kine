@@ -1,0 +1,488 @@
+[
+  {
+    "versionCode": "4007",
+    "versionName": "4.0.0",
+    "added": [
+      "Key exchange using QR",
+      "Added a button to turn off encryption in conversations"
+    ],
+    "improved": [
+      "Improved encryption and key settings UI",
+      "Removed Hidden Settings Password"
+    ]
+  },
+  {
+    "versionCode": "2218",
+    "versionName": "3.9.4",
+    "fixed": [
+      "Incorrect handling of shared text that contains a question mark"
+    ]
+  },
+  {
+    "versionCode": "2217",
+    "versionName": "3.9.3",
+    "improved": [
+      "Message sync is now 2x faster"
+    ]
+  },
+  {
+    "versionCode": "2216",
+    "versionName": "3.9.2",
+    "fixed": [
+      "Crash when launching app in 3.9.1"
+    ]
+  },
+  {
+    "versionCode": "2215",
+    "versionName": "3.9.1",
+    "improved": [
+      "Support SMS URIs that only have a body"
+    ],
+    "fixed": [
+      "Slowness introduced in 3.9.0"
+    ]
+  },
+  {
+    "versionCode": "2214",
+    "versionName": "3.9.0",
+    "added": [
+      "Auto-delete old messages",
+      "Block/archive messages from notification",
+      "Swipe to block conversation",
+      "Share vCard from other apps"
+    ],
+    "improved": [
+      "Better visibility for conversations with drafts",
+      "Remember send-as-group preference",
+      "Shorten \"mark read\" string for notification actions",
+      "Clarify delayed message durations",
+      "Trim whitespace when searching",
+      "Line count limit for contact groups in compose screen",
+      "Buzz and show warning when SIM is changed",
+      "Removed Mixpanel"
+    ],
+    "fixed": [
+      "Incorrect selection state when picking contact phone number",
+      "Max height for QK dialog",
+      "Duplicate phone numbers when multiple contacts apps are installed",
+      "Swipe state gets stuck when marking read conversation as read again",
+      "Titles and special characters included in contact's initials",
+      "Subject text not included when sharing",
+      "Message history not appearing",
+      "Dismiss notification for failed message not working",
+      "Incorrect padding for SIM selector",
+      "Incorrect padding for contact search",
+      "Incorrect empty state for messasge search",
+      "Pressing enter creates line break when searching",
+      "Crash when composing message",
+      "Scheduled message date picker can be blocked by keyboard",
+      "Cursor set to wrong position when cancelling message",
+      "Can't share to group via Simple Contacts",
+      "\"View more conversations\" button on widget broken"
+    ]
+  },
+  {
+    "versionCode": "2213",
+    "versionName": "3.8.1",
+    "fixed": [
+      "MMS not sending",
+      "Crash when deleting conversation",
+      "Crash on startup when upgrading from old version",
+      "Contact Groups not showing up in some cases"
+    ]
+  },
+  {
+    "versionCode": "2212",
+    "versionName": "3.8.0",
+    "improved": [
+      "Updated translations"
+    ]
+  },
+  {
+    "versionCode": "2211",
+    "versionName": "3.8.0-beta2",
+    "fixed": [
+      "Crash when starting new conversation",
+      "Swipe actions not working"
+    ]
+  },
+  {
+    "versionCode": "2210",
+    "versionName": "3.8.0-beta1",
+    "added": [
+      "Support for Contact Groups and Starred Contacts",
+      "Wake screen setting",
+      "Per-contact colours",
+      "Automatic colours",
+      "Option to send long messages as MMS",
+      "Long-press recipient to copy phone number",
+      "Copy text from multiple messages",
+      "Share photos externally"
+    ],
+    "improved": [
+      "Redesigned compose message screen",
+      "Redesigned avatars",
+      "More reliable contact photo loading",
+      "Custom colours for contacts will appear everywhere, not just inside the conversation",
+      "More intuitive unicode stripping",
+      "Make drafts easier to find",
+      "Faster scrolling performance everywhere",
+      "Increased max signature length"
+    ],
+    "fixed": [
+      "Sent attachments are always low quality",
+      "Not receiving all MMS",
+      "Contact name/photo might be out of sync with contacts app",
+      "MMS might appear in the wrong thread",
+      "Duplicate phone numbers appear when Whatsapp is installed",
+      "Can't share to multiple people via another app",
+      "Body not parsed correctly in SMS Uri",
+      "Notification sounds not working on Android 7",
+      "Sometimes can't add number to contacts",
+      "Default SMS \"CHANGE\" button sometimes doesn't work",
+      "24h timestamps don't work correctly when language set to Japanese",
+      "Conversation details page slow when there are lots of attachments"
+    ]
+  },
+  {
+    "versionCode": "2209",
+    "versionName": "3.7.10",
+    "improved": [
+      "Include archived conversations in search results",
+      "Allow manually blocking non-numeric addresses"
+    ],
+    "fixed": [
+      "MMS appear to have sent, but they haven't",
+      "New conversations sometimes don't appear"
+    ]
+  },
+  {
+    "versionCode": "2208",
+    "versionName": "3.7.9",
+    "improved": [
+      "Better reliability for sending MMS"
+    ],
+    "fixed": [
+      "Fixed delayed messages getting stuck \"Sending...\""
+    ]
+  },
+  {
+    "versionCode": "2207",
+    "versionName": "3.7.8",
+    "fixed": [
+      "Contact not always linked to conversation",
+      "Wrong colour for disabled preference icons",
+      "Multiple crashes"
+    ]
+  },
+  {
+    "versionCode": "2206",
+    "versionName": "3.7.7",
+    "fixed": [
+      "New conversations may not appear in inbox"
+    ]
+  },
+  {
+    "versionCode": "2204",
+    "versionName": "3.7.5",
+    "added": [
+      "Added ability to retry sending failed MMS"
+    ],
+    "improved": [
+      "Show hint for signature setting",
+      "Keep widget more up-to-date",
+      "Improve MMS support for Dual-SIM phones",
+      "Display sent time for incoming MMS",
+      "Improve MMS sending reliability"
+    ],
+    "fixed": [
+      "Contacts sometimes not linked to conversation correctly",
+      "Sometimes can't save multiple attachments to phone"
+    ]
+  },
+  {
+    "versionCode": "2203",
+    "versionName": "3.7.4",
+    "added": [
+      "Support for Android Q Roles"
+    ],
+    "improved": [
+      "Use theme color for text cursor",
+      "Better matching between phone number and conversation"
+    ],
+    "fixed": [
+      "Messages often stuck \"Sending...\"",
+      "Short codes won't show up as valid number when composing new message"
+    ]
+  },
+  {
+    "versionCode": "2202",
+    "versionName": "3.7.3",
+    "added": [
+      "You can now view attachments of any filetype"
+    ],
+    "improved": [
+      "Improve search for contacts with accents in their names",
+      "Custom labels for phone numbers will show the custom text",
+      "Include MMS in search results",
+      "Made it easier to access blocked numbers list",
+      "Added option to add number to contacts from main conversation list",
+      "Conversations with drafts will be indicated appropriately in conversation list",
+      "You can now copy text from a scheduled message",
+      "Show blocking reason for numbers blocked via Call Control"
+    ],
+    "fixed": [
+      "Can't open vCard attachments",
+      "Phone number gets blocked when it shouldn't",
+      "Icon gets stretched when swiping conversation",
+      "Can't forward text in MMS message"
+    ]
+  },
+  {
+    "versionCode": "2201",
+    "versionName": "3.7.2",
+    "fixed": [
+      "Various crashes from 3.7.1"
+    ]
+  },
+  {
+    "versionCode": "2200",
+    "versionName": "3.7.1",
+    "fixed": [
+      "Various crashes from 3.7.0"
+    ]
+  },
+  {
+    "versionCode": "2198",
+    "versionName": "3.6.8",
+    "fixed": [
+      "Messages can't be sent or received on older devices",
+      "Norweigan translations not working"
+    ]
+  },
+  {
+    "versionCode": "2197",
+    "versionName": "3.6.7",
+    "added": [
+      "Signature support",
+      "System dark mode support for Android Q"
+    ],
+    "improved": [
+      "You'll be asked for storage permission before trying to save a photo if necessary",
+      "Smaller download size",
+      "Load high resolution contact photos"
+    ],
+    "fixed": [
+      "Contact photos never update",
+      "Can't create new conversation on Huawei devices",
+      "Can't receive MMS on Xiaomi devices",
+      "Visual glitch on compose bar in night mode",
+      "Theme doesn't update in preview after going back to settings",
+      "Search hint gets cut off after rotating screen"
+    ]
+  },
+  {
+    "versionCode": "4102",
+    "versionName": "4.1.0_CyberKine",
+    "added": [
+      "Advanced filters open in their own popup",
+      "Try and test link tracker stripping, including a text to yourself",
+      "More to explore in Demo Mode"
+    ],
+    "improved": [
+      "Links in chats show with only the tracking part removed and still open",
+      "Spam manager and link tracker screens match the app theme",
+      "New manga-style profile pictures",
+      "Trash button in the bar when messages are selected"
+    ],
+    "fixed": [
+      "Deleting messages inside a chat",
+      "Themes apply to every open screen as soon as you pick one",
+      "Unreadable text, icons and highlights on light themes"
+    ]
+  },
+  {
+    "versionCode": "4103",
+    "versionName": "4.1.0_CyberKine",
+    "improved": [
+      "Spam filter catches loan and lending spam, including disguised spellings",
+      "Spam filter catches gambling spam such as casino, free spins and betting offers"
+    ],
+    "fixed": [
+      "Theme picker: quick theme switching no longer loses taps or mixes colours",
+      "LOCKED tab: the Set encryption key button now opens the key dialog"
+    ],
+    "added": [
+      "Home badge button: the shield opens the Global Encryption Key screen, NEW opens the newest unread conversation, with a small neon ripple and three quick vibrations",
+      "Vibration switch under Settings > Notifications, on by default",
+      "Contacts and Messages tabs in the recipient picker for scheduled messages"
+    ]
+  },
+  {
+    "versionCode": "4104",
+    "versionName": "4.1.0_CyberKine",
+    "fixed": [
+      "Theme picker: the background now changes straight away when you pick a theme, without going back a screen",
+      "ADVANCED filter button: the popup now opens straight away, and the counts appear a moment later"
+    ]
+  },
+  {
+    "versionCode": "4106",
+    "versionName": "4.1.0_CyberKine",
+    "fixed": [
+      "Search: typing only spaces no longer freezes the app",
+      "Search in Demo Mode now searches the demo conversations only"
+    ]
+  },
+  {
+    "versionCode": "4107",
+    "versionName": "4.1.0_CyberKine",
+    "improved": [
+      "Profile icons: every portrait is now used about equally often, and each contact keeps the same icon",
+      "Profile icons match the sender: delivery, banking, finance, junk/spam, shop adverts, or people",
+      "Notifications show the contact photo or the same profile icon as the conversation"
+    ],
+    "added": [
+      "Spam manager: a MISSED CALLS list, so missed-call alerts can be purged there",
+      "Spam filter: registered sender names such as lender or gambling brands count as spam, even when the text is ordinary"
+    ]
+  },
+  {
+    "versionCode": "4108",
+    "versionName": "4.1.0_CyberKine",
+    "added": [
+      "Recipient picker: tap rows to tick or untick them, see the selected people in a list at the top, then press DONE to batch a group message",
+      "Hold the send button: it turns into a timer, and letting go opens the scheduled message time picker",
+      "Funky scrollbar on long lists, including the blocking list: drag it to scroll faster, it appears while scrolling and hides when idle"
+    ],
+    "improved": [
+      "Profile icons match the sender much more often, including joined brand names such as DPDGroup, RoyalMail, EvriUK and HSBCUK"
+    ],
+    "fixed": [
+      "New in P-SMS dialog now lists the changes, with no MORE button"
+    ]
+  },
+  {
+    "versionCode": "4109",
+    "versionName": "4.1.0_CyberKine",
+    "added": [
+      "DRAFTS in the side menu lists every conversation with a saved draft, including drafts of new messages"
+    ],
+    "improved": [
+      "Profile icons also read the latest message, so delivery, bank, finance, junk and advert texts from an ordinary number get a matching icon",
+      "Funky scrollbar: easier to grab on long lists, including the blocking list, and drag up and down"
+    ],
+    "fixed": [
+      "New in P-SMS dialog: the release notes can now be read on dark themes",
+      "Holding the send button and letting go now opens the calendar, then the clock, to schedule the message",
+      "Theme screen: the colour options below MATERIAL and P-SMS+ load again"
+    ]
+  },
+  {
+    "versionCode": "4110",
+    "versionName": "4.1.0_CyberKine",
+    "added": [],
+    "improved": [
+      "New in P-SMS now opens with a short message and a Show changes option. The changes appear when you tap it, in dark text on the cream box",
+      "Going back from theme selection to settings now fades smoothly"
+    ],
+    "fixed": [
+      "COMPOSE no longer freezes the app. A new message opens the contact picker straight away, and saving the draft at that moment could freeze the app, from Drafts and from the inbox alike"
+    ]
+  },
+  {
+    "versionCode": "4111",
+    "versionName": "4.1.0_CyberKine",
+    "added": [],
+    "improved": [],
+    "fixed": [
+      "Going back from theme selection fades the theme picker out instead of jumping"
+    ]
+  },
+  {
+    "versionCode": "4112",
+    "versionName": "4.1.0_CyberKine",
+    "added": [],
+    "improved": [
+      "All popups use the zine style and follow the light or dark theme",
+      "The NEW badge opens the oldest unread chat"
+    ],
+    "fixed": [
+      "The fade back from theme selection also plays when animations are turned off"
+    ]
+  },
+  {
+    "versionCode": "4113",
+    "versionName": "4.1.0_CyberKine",
+    "added": [
+      "Haptic feedback on popup buttons, following Settings > Haptic feedback"
+    ],
+    "improved": [
+      "Quit without saving: CANCEL, DISMISS and SAVE are evenly sized boxes with a full outline",
+      "The rebuild after a theme change fades from its first drawn frame"
+    ],
+    "fixed": [
+      "Settings rows could stop opening after you came back from theme selection",
+      "Show changes is readable and lists the actual changes",
+      "The first option in Font size and Notification previews no longer looks like a title",
+      "Contact names on cream tape and labels on lime plates in New message use dark text again",
+      "Restoring a backup skips messages that are already on the phone"
+    ]
+  },
+  {
+    "versionCode": "4114",
+    "versionName": "4.1.0_CyberKine",
+    "added": [],
+    "improved": [],
+    "fixed": [
+      "Tapping Theme in Settings opens theme selection again, and the other settings rows no longer stop working after it",
+      "The Demo Mode switch shows its real state after a theme change, so a tap visibly turns it on or off"
+    ]
+  },
+  {
+    "versionCode": "4115",
+    "versionName": "4.1.0_CyberKine",
+    "added": [
+      "Revision 4: Backup asks what to include: Messages, Drafts, Scheduled messages, Chat pins, archive, names & per-chat settings, Custom portraits/icons, Settings & theme and Block list, all ticked at first. Encryption keys are never included",
+      "Revision 3: Tap a profile icon in the chat list or Chat Details to choose a Cyber-Zine portrait, or reset to the automatic icon",
+      "Settings: Clear copied text chooses when text copied from the app is cleared from the clipboard: Off, 1, 4 (default) or 10 minutes. Only text the app copied is cleared",
+      "Copied encryption keys are marked sensitive, so supported keyboards hide the preview",
+      "Settings > About > Changelog shows the full changelog of every build inside the app",
+      "About credits Frog Intel as the Cyber Kine developer and adds github.com/frogintel"
+    ],
+    "improved": [
+      "Demo Mode also covers the home-screen widget, notifications, the quick-reply popup, app shortcuts and share targets, so they no longer show real chats",
+      "The home-screen widget follows the selected theme pack",
+      "The chat top bar uses zine icons, and the chat details button has its own sliders icon, different from the menu button",
+      "The chat menu uses the zine popup look, light or dark to match the theme",
+      "Android backups of the app's data are turned off, and log files stay in the app's private folder"
+    ],
+    "fixed": [
+      "A message notification now goes away when the chat is opened or replied to from the notification",
+      "Chat details shows a message if it cannot load the chat, instead of closing without a word",
+      "The search and details icons in a demo chat say they are not available in Demo Mode",
+      "Replies from a notification, the quick-reply popup or a watch are encrypted when the chat is encrypted",
+      "With encryption on but no key, sending stops and asks for a key instead of sending the word null",
+      "Forwarding an encrypted message forwards the readable text",
+      "Encrypted picture messages show the lock, and the recipient picker shows encrypted previews decrypted",
+      "Contact rows in the recipient picker keep their card background, and the Draft label in the inbox is readable",
+      "Picking a chat in the recipient picker uses that chat's own number",
+      "Restoring a block list also restores blocked group chats",
+      "Per-chat notification settings open the channel the chat really uses when vibration is off",
+      "MMS auto-download follows network changes, and Download message fetches every waiting MMS",
+      "A long text is only marked sent when every part was sent",
+      "Clearing a draft in a new message removes it from DRAFTS",
+      "Scheduled messages keep attached contact cards, and the send delay also applies to picture messages",
+      "Scheduled messages are set again after the app is updated",
+      "Revision 2: Clearing a blank draft in a new message only clears the draft and never deletes or hides the chat",
+      "Revision 2: Chat Details screen now loads its settings list instead of opening blank",
+      "Revision 2: Settings Theme colour swatch has a contrasting ring on both light and dark packs",
+      "Revision 2: Chat top bar icons use Cyber-Zine sticker badges matching light and dark packs",
+      "Revision 2: About > Changelog and the New in P-SMS update dialog now list the 4115 changes",
+      "Revision 2: About credits list Frog Intel first on separate lines across Developer, Source code and Contact",
+      "Revision 2: Home-screen widget opens chats on row tap in normal mode and handles the compose button in Demo Mode",
+      "Revision 3: About screen shows each credit on its own line, with Frog Intel first",
+      "Revision 4: Restoring a backup merges messages into the chat that already exists and skips messages already on the phone, so restoring the same file twice adds nothing and never makes a second copy of a chat. Older backup files still restore"
+    ]
+  }
+]

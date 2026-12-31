@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    tools:parentTag="com.moez.QKSMS.common.widget.PreferenceView">
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="16dp"
+        android:duplicateParentState="true"
+        android:tint="?attr/zineAccentInk"
+        android:visibility="invisible" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:duplicateParentState="true"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="13dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="13dp">
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:id="@+id/titleView"
+            style="@style/TextPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:fontFamily="@font/zine_label"
+            android:textColor="?attr/zineInk"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Default SMS App" />
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:id="@+id/summaryView"
+            style="@style/TextSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:duplicateParentState="true"
+            android:fontFamily="@font/zine_body"
+            android:textColor="?attr/zineInkSecondary"
+            android:textSize="14sp"
+            tools:text="P-SMS is your default SMS app" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/widgetFrame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="14dp"
+        android:duplicateParentState="true" />
+
+</merge>

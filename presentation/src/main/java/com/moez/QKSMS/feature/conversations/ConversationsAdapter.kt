@@ -1,0 +1,192 @@
+/*
+ * Copyright (C) 2017 Moez Bhatti <moez.bhatti@gmail.com>
+ *
+ * This file is part of QKSMS.
+ *
+ * QKSMS is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * QKSMS is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package com.moez.QKSMS.feature.conversations
+
+import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Typeface
+import android.util.Base64
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.core.text.bold
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
+import by.cyberpartisan.psms.InvalidVersionException
+import by.cyberpartisan.psms.PSmsEncryptor
+import by.cyberpartisan.psms.Message as PSmsMessage
+import com.moez.QKSMS.R
+import com.moez.QKSMS.common.Navigator
+import com.moez.QKSMS.common.base.QkRealmAdapter
+import com.moez.QKSMS.common.base.QkViewHolder
+import com.moez.QKSMS.common.util.Colors
+import com.moez.QKSMS.common.util.DateFormatter
+import com.moez.QKSMS.common.util.UrlCleaner
+import com.moez.QKSMS.common.util.extensions.pulseOnce
+import com.moez.QKSMS.common.util.extensions.resolveThemeColor
+import com.moez.QKSMS.common.util.extensions.setTint
+import com.moez.QKSMS.common.util.extensions.setZinePressFeedback
+import com.moez.QKSMS.common.util.extensions.zineHaptic
+import com.moez.QKSMS.model.Conversation
+import com.moez.QKSMS.util.PhoneNumberUtils
+import com.moez.QKSMS.util.Preferences
+import kotlinx.android.synthetic.main.conversation_list_item.*
+import kotlinx.android.synthetic.main.conversation_list_item.view.*
+import kotlinx.android.synthetic.main.message_list_item_in.*
+import javax.inject.Inject
+import kotlin.math.absoluteValue
+
+class ConversationsAdapter @Inject constructor(
+    private val colors: Colors,
+    private val context: Context,
+    private val dateFormatter: DateFormatter,
+    private val navigator: Navigator,
+    private val phoneNumberUtils: PhoneNumberUtils,
+    private val prefs: Preferences
+) : QkRealmAdapter<Conversation>() {
+
+    // Sticker colors for the name plates, cycled per conversation like the mockup
+    private val plateColors: IntArray by lazy {
+        context.resources.obtainTypedArray(R.array.zine_plates).let { typedArray ->
+            IntArray(typedArray.length()) { typedArray.getColor(it, 0) }
+                    .also { typedArray.recycle() }
+        }
+    }
+
+    init {
+        // This is how we access the threadId for the swipe actions
+        setHasStableIds(true)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): QkViewHolder {
+        val layoutInflater = LayoutInflater.from(parent.context)
+        val view = layoutInflater.inflate(R.layout.conversation_list_item, parent, false)
+
+        if (viewType == 1) {
+            val textColorPrimary = parent.context.resolveThemeColor(android.R.attr.textColorPrimary)
+
+            view.title.setTypeface(view.title.typeface, Typeface.BOLD)
+
+            view.snippet.setTypeface(view.snippet.typeface, Typeface.BOLD)
+            view.snippet.setTextColor(textColorPrimary)
+            view.snippet.maxLines = 1 // the card is one line tall
+
+            view.unread.isVisible = true
+
+            view.date.setTypeface(view.date.typeface, Typeface.BOLD)
+            view.date.setTextColor(textColorPrimary)
+        }
+
+        view.setZinePressFeedback()
+
+        return QkViewHolder(view).apply {
+            view.setOnClickListener {
+                val conversation = getItem(adapterPosition) ?: return@setOnClickListener
+                when (toggleSelection(conversation.id, false)) {
+                    true -> view.isActivated = isSelected(conversation.id)
+                    false -> navigator.showConversation(conversation.id)
+                }
+            }
+            view.setOnLongClickListener {
+                val conversation = getItem(adapterPosition) ?: return@setOnLongClickListener true
+                view.zineHaptic(android.view.HapticFeedbackConstants.LONG_PRESS)
+                toggleSelection(conversation.id)
+                view.isActivated = isSelected(conversation.id)
+                true
+            }
+        }
+    }
+
+    override fun onBindViewHolder(holder: QkViewHolder, position: Int) {
+        val conversation = getItem(position) ?: return
+
+        // If the last message wasn't incoming, then the colour doesn't really matter anyway
+        val lastMessage = conversation.lastMessage
+        val recipient = when {
+            conversation.recipients.size == 1 || lastMessage == null -> conversation.recipients.firstOrNull()
+            else -> conversation.recipients.find { recipient ->
+                phoneNumberUtils.compare(recipient.address, lastMessage.address)
+            }
+        }
+        val plateTheme = colors.theme(recipient)
+        val theme = plateTheme.theme
+
+        holder.containerView.isActivated = isSelected(conversation.id)
+
+        holder.avatars.bindThread(conversation.id, conversation.recipients.size > 1)
+        holder.avatars.content = conversation.snippet
+        holder.avatars.recipients = conversation.recipients
+        holder.avatars.enablePortraitPicker(holder.containerView) { selectionSnapshot().isNotEmpty() }
+        holder.title.backgroundTintList = ColorStateList.valueOf(plateTheme.theme)
+        holder.title.setTextColor(plateTheme.textPrimary)
+        holder.title.collapseEnabled = conversation.recipients.size > 1
+        holder.title.text = buildSpannedString {
+            append(conversation.getTitle())
+            if (conversation.draft.isNotEmpty()) {
+                // The title plate is painted with the accent, so the label uses the plate's ink (T5)
+                color(plateTheme.textPrimary) { append(" " + context.getString(R.string.main_draft)) }
+            }
+        }
+        holder.date.text = conversation.date.takeIf { it > 0 }?.let(dateFormatter::getConversationTimestamp)
+
+        val snippetMessage = try {
+            if (conversation.encryptionKey.isNotEmpty()) {
+                PSmsEncryptor().tryDecode(conversation.snippet.toString(), Base64.decode(conversation.encryptionKey, Base64.DEFAULT))
+            } else if (prefs.globalEncryptionKey.get().isNotEmpty()) {
+                PSmsEncryptor().tryDecode(conversation.snippet.toString(), Base64.decode(prefs.globalEncryptionKey.get(), Base64.DEFAULT))
+            } else {
+                PSmsMessage(conversation.snippet ?: "")
+            }
+        } catch (_: InvalidVersionException) {
+            PSmsMessage(conversation.snippet ?: "")
+        }
+
+
+        val snippetText = if (snippetMessage.channelId != null) {
+            val channelIdStr = context.resources.getString(R.string.channel_id)
+            snippetMessage.text + " (${channelIdStr}: ${snippetMessage.channelId})"
+        } else {
+            snippetMessage.text
+        }
+
+        val shownSnippet = if (prefs.cleanLinks.get()) UrlCleaner.cleanText(snippetText.toString()) else snippetText
+        // Match the portrait to the (decoded) latest message as well as the sender
+        if (snippetMessage.text != conversation.snippet) {
+            holder.avatars.content = snippetMessage.text
+            holder.avatars.recipients = conversation.recipients
+        }
+        holder.snippet.text = when {
+            conversation.draft.isNotEmpty() -> conversation.draft
+            conversation.me -> context.getString(R.string.main_sender_you, shownSnippet)
+            else -> shownSnippet
+        }
+        holder.pinned.isVisible = conversation.pinned
+        holder.unread.clearColorFilter(); holder.unread.imageTintList = null
+        if (conversation.unread) holder.unread.pulseOnce()
+    }
+
+    override fun getItemId(position: Int): Long {
+        return getItem(position)?.id ?: -1
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return if (getItem(position)?.unread == false) 0 else 1
+    }
+}

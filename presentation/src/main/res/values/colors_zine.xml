@@ -1,0 +1,36 @@
+<resources>
+    <!-- Cyber-Zine Pop palette matching approved mockups -->
+    <color name="zine_bg">#000000</color>
+    <color name="zine_ink">#000000</color>
+    <color name="zine_paper">#0D0D0D</color>
+    <color name="zine_card">#0D0D0D</color>
+    <color name="zine_lime">#C6F100</color>
+    <color name="zine_pink">#F0288C</color>
+    <color name="zine_orange">#F47E14</color>
+    <color name="zine_cream">#F2F0E6</color>
+    <color name="zine_white">#FFFFFF</color>
+    <color name="zine_muted">#B0B0B0</color>
+    <color name="zine_divider">#262626</color>
+
+    <!-- Light-pack surfaces. Used by AppTheme.Light, which is chosen when the active
+         theme pack has dark = false (Paper Terminal, Bubblegum). -->
+    <color name="zine_light_bg">#F4F1E8</color>
+    <color name="zine_light_card">#FFFDF6</color>
+    <color name="zine_light_surface">#E8E3D5</color>
+    <color name="zine_light_divider">#D6D0BF</color>
+    <color name="zine_light_ink">#1C1C1C</color>
+    <color name="zine_light_ink_secondary">#5C5C5C</color>
+
+    <!-- Contact name-plate rotation (no cyan/blue) -->
+    <color name="zine_plate_0">#C6F100</color>
+    <color name="zine_plate_1">#F0288C</color>
+    <color name="zine_plate_2">#F47E14</color>
+    <color name="zine_plate_3">#F2F0E6</color>
+
+    <array name="zine_plates">
+        <item>@color/zine_plate_0</item>
+        <item>@color/zine_plate_1</item>
+        <item>@color/zine_plate_2</item>
+        <item>@color/zine_plate_3</item>
+    </array>
+</resources>

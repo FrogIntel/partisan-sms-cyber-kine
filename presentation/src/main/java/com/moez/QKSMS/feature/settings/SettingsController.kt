@@ -1,0 +1,392 @@
+/*
+ * Copyright (C) 2017 Moez Bhatti <moez.bhatti@gmail.com>
+ *
+ * This file is part of QKSMS.
+ *
+ * QKSMS is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * QKSMS is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package com.moez.QKSMS.feature.settings
+
+import android.animation.ObjectAnimator
+import android.app.TimePickerDialog
+import android.content.Context
+import android.os.Build
+import android.text.format.DateFormat
+import android.view.View
+import android.view.WindowManager
+import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
+import com.bluelinelabs.conductor.RouterTransaction
+import com.google.android.material.snackbar.Snackbar
+import com.jakewharton.rxbinding2.view.clicks
+import com.jakewharton.rxbinding2.view.longClicks
+import com.moez.QKSMS.BuildConfig
+import com.moez.QKSMS.R
+import com.moez.QKSMS.common.MenuItem
+import com.moez.QKSMS.common.Navigator
+import com.moez.QKSMS.common.QkChangeHandler
+import com.moez.QKSMS.common.QkDialog
+import com.moez.QKSMS.common.base.QkController
+import com.moez.QKSMS.common.util.Colors
+import com.moez.QKSMS.common.util.extensions.animateLayoutChanges
+import com.moez.QKSMS.common.util.extensions.setBackgroundTint
+import com.moez.QKSMS.common.util.extensions.setVisible
+import com.moez.QKSMS.common.widget.KeyInputDialog
+import com.moez.QKSMS.common.widget.PreferenceView
+import com.moez.QKSMS.common.widget.TextInputDialog
+import com.moez.QKSMS.feature.settings.about.AboutController
+import com.moez.QKSMS.feature.settings.autodelete.AutoDeleteDialog
+import com.moez.QKSMS.feature.settings.swipe.SwipeActionsController
+import com.moez.QKSMS.feature.themepicker.ThemePickerController
+import com.moez.QKSMS.injection.appComponent
+import com.moez.QKSMS.repository.SyncRepository
+import com.moez.QKSMS.util.Preferences
+import com.uber.autodispose.android.lifecycle.scope
+import com.uber.autodispose.autoDisposable
+import io.reactivex.Observable
+import io.reactivex.subjects.PublishSubject
+import io.reactivex.subjects.Subject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlinx.android.synthetic.main.settings_controller.*
+import kotlinx.android.synthetic.main.settings_controller.view.*
+import kotlinx.android.synthetic.main.settings_switch_widget.view.*
+import kotlinx.android.synthetic.main.settings_theme_widget.*
+import javax.inject.Inject
+import kotlin.coroutines.resume
+
+class SettingsController : QkController<SettingsView, SettingsState, SettingsPresenter>(), SettingsView {
+
+    @Inject lateinit var context: Context
+    @Inject lateinit var colors: Colors
+    @Inject lateinit var navigator: Navigator
+    @Inject lateinit var nightModeDialog: QkDialog
+    @Inject lateinit var textSizeDialog: QkDialog
+    @Inject lateinit var sendDelayDialog: QkDialog
+    @Inject lateinit var mmsSizeDialog: QkDialog
+    @Inject lateinit var deleteEncryptedAfterDialog: QkDialog
+    @Inject lateinit var prefs: Preferences
+
+
+    @Inject override lateinit var presenter: SettingsPresenter
+
+    // Built for each showing: this controller outlives an activity rebuild, and a dialog kept from
+    // before a theme change belongs to a destroyed activity and cannot open.
+    private val signatureDialog: TextInputDialog get() =
+        TextInputDialog(activity!!, context.getString(R.string.settings_signature_title), multiline = true, listener = signatureSubject::onNext)
+    private val autoDeleteDialog: AutoDeleteDialog get() =
+        AutoDeleteDialog(activity!!, autoDeleteSubject::onNext)
+
+    private val smsForResetDialog: TextInputDialog get() =
+        TextInputDialog(activity!!, context.getString(R.string.sms_for_reset), multiline = true, listener = ::onSmsForResetSet)
+
+    /**
+     * Saving a reset phrase arms a destructive trigger, so confirm it first. Clearing the
+     * phrase is harmless and needs no confirmation.
+     */
+    private fun onSmsForResetSet(phrase: String) {
+        if (phrase.isEmpty()) {
+            smsForResetSubject.onNext("")
+            return
+        }
+
+        AlertDialog.Builder(activity!!)
+                .setTitle(R.string.sms_for_reset_confirm_title)
+                .setMessage(R.string.sms_for_reset_confirm_message)
+                .setNegativeButton(R.string.button_cancel, null)
+                .setPositiveButton(R.string.button_save) { _, _ -> smsForResetSubject.onNext(phrase) }
+                .show()
+    }
+
+    private val viewQksmsPlusSubject: Subject<Unit> = PublishSubject.create()
+    private val startTimeSelectedSubject: Subject<Pair<Int, Int>> = PublishSubject.create()
+    private val endTimeSelectedSubject: Subject<Pair<Int, Int>> = PublishSubject.create()
+    private val signatureSubject: Subject<String> = PublishSubject.create()
+    private val autoDeleteSubject: Subject<Int> = PublishSubject.create()
+    // partisan
+    private val globalEncryptionKeySubject: Subject<String> = PublishSubject.create()
+    private val smsForResetSubject: Subject<String> = PublishSubject.create()
+
+    private val progressAnimator by lazy { ObjectAnimator.ofInt(syncingProgress, "progress", 0, 0) }
+
+    init {
+        appComponent.inject(this)
+        retainViewMode = RetainViewMode.RETAIN_DETACH
+        layoutRes = R.layout.settings_controller
+
+        colors.themeObservable()
+                .autoDisposable(scope())
+                .subscribe {
+                    // While the theme picker is open the activity repaints itself instead
+                    if (!com.moez.QKSMS.common.theme.ThemeSwitchGuard.pickerVisible) activity?.recreate()
+                    else com.moez.QKSMS.common.theme.ThemeSwitchGuard.recreateWhenPickerCloses = true
+                }
+    }
+
+    override fun onViewCreated() {
+        demoMode.checkbox.isChecked = prefs.demoMode.get()
+        prefs.demoMode.asObservable()
+                .autoDisposable(scope())
+                .subscribe { enabled -> demoMode.checkbox.isChecked = enabled }
+        preferences.postDelayed({ preferences?.animateLayoutChanges = true }, 100)
+
+        when (Build.VERSION.SDK_INT >= 29) {
+            true -> nightModeDialog.adapter.setData(R.array.night_modes)
+            false -> nightModeDialog.adapter.data = context.resources.getStringArray(R.array.night_modes)
+                    .mapIndexed { index, title -> MenuItem(title, index) }
+                    .drop(1)
+        }
+        textSizeDialog.adapter.setData(R.array.text_sizes)
+        sendDelayDialog.adapter.setData(R.array.delayed_sending_labels)
+        mmsSizeDialog.adapter.setData(R.array.mms_sizes, R.array.mms_sizes_ids)
+        deleteEncryptedAfterDialog.adapter.setData(R.array.delete_message_after_labels)
+
+        about.summary = context.getString(R.string.settings_version, BuildConfig.VERSION_NAME, "3.9.4", by.cyberpartisan.psms.VERSION.toString())
+    }
+
+    override fun onAttach(view: View) {
+        super.onAttach(view)
+        // After a rebuild the restored view state gives every switch the last row's value, because
+        // they share one id. render() corrects the others; Demo Mode is not part of the state.
+        demoMode.checkbox.isChecked = prefs.demoMode.get()
+        presenter.bindIntents(this)
+        setTitle(R.string.title_settings)
+        showBackButton(true)
+    }
+
+    override fun preferenceClicks(): Observable<PreferenceView> = (0 until preferences.childCount)
+            .map { index -> preferences.getChildAt(index) }
+            .mapNotNull { view -> view as? PreferenceView }
+            .map { preference -> preference.clicks().map { preference } }
+            .let { preferences -> Observable.merge(preferences) }
+
+    override fun aboutLongClicks(): Observable<*> = about.longClicks()
+
+    override fun smsForResetLongClicks(): Observable<*> = smsForReset.longClicks()
+
+    override fun viewQksmsPlusClicks(): Observable<*> = viewQksmsPlusSubject
+
+    override fun nightModeSelected(): Observable<Int> = nightModeDialog.adapter.menuItemClicks
+
+    override fun nightStartSelected(): Observable<Pair<Int, Int>> = startTimeSelectedSubject
+
+    override fun nightEndSelected(): Observable<Pair<Int, Int>> = endTimeSelectedSubject
+
+    override fun textSizeSelected(): Observable<Int> = textSizeDialog.adapter.menuItemClicks
+
+    override fun sendDelaySelected(): Observable<Int> = sendDelayDialog.adapter.menuItemClicks
+
+    override val clipboardClearSelected: io.reactivex.subjects.Subject<Int> = io.reactivex.subjects.PublishSubject.create()
+
+    override fun showClipboardClearDialog(selected: Int) {
+        val labels = resources!!.getStringArray(R.array.clipboard_clear_labels)
+        android.app.AlertDialog.Builder(activity!!)
+                .setTitle("Clear copied text")
+                .setSingleChoiceItems(labels, selected) { dialog, which ->
+                    clipboardClearSelected.onNext(which)
+                    clipboardClear.summary = labels[which]
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+    }
+
+    override fun signatureChanged(): Observable<String> = signatureSubject
+
+    override fun autoDeleteChanged(): Observable<Int> = autoDeleteSubject
+
+    override fun mmsSizeSelected(): Observable<Int> = mmsSizeDialog.adapter.menuItemClicks
+
+    // partisan
+    override fun globalEncryptionKeySet(): Observable<String> = globalEncryptionKeySubject
+
+    override fun smsForResetSet(): Observable<String> = smsForResetSubject
+
+    override fun deleteEncryptedAfterSelected(): Observable<Int> = deleteEncryptedAfterDialog.adapter.menuItemClicks
+
+    override fun render(state: SettingsState) {
+        val swatchStrokePx = ((resources?.displayMetrics?.density ?: 2f) * 2f).toInt().coerceAtLeast(2)
+        val swatchRingColor = if (colors.themePack().dark) 0xFFF2F0E6.toInt() else 0xFF141414.toInt()
+        themePreview.background = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+            setColor(state.theme)
+            setStroke(swatchStrokePx, swatchRingColor)
+        }
+        themePreview.backgroundTintList = null
+        settingsGeneralHeader?.setBackgroundTint(state.theme)
+        settingsGeneralHeader?.setTextColor(colors.textPrimaryOnThemeForColor(state.theme))
+        night.summary = state.nightModeSummary
+        nightModeDialog.adapter.selectedItem = state.nightModeId
+        night.setVisible(false)
+        nightStart.setVisible(false)
+        nightStart.summary = state.nightStart
+        nightEnd.setVisible(false)
+        nightEnd.summary = state.nightEnd
+
+        black.setVisible(false)
+        black.checkbox.isChecked = state.black
+
+        autoEmoji.checkbox.isChecked = state.autoEmojiEnabled
+
+        delayed.summary = state.sendDelaySummary
+        val clipChoice = android.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getInt("clipboardClearChoice", 2)
+        clipboardClear.summary = resources!!.getStringArray(R.array.clipboard_clear_labels).getOrElse(clipChoice) { "After 4 minutes" }
+        sendDelayDialog.adapter.selectedItem = state.sendDelayId
+
+        delivery.checkbox.isChecked = state.deliveryEnabled
+
+        signature.summary = state.signature.takeIf { it.isNotBlank() }
+                ?: context.getString(R.string.settings_signature_summary)
+
+        textSize.summary = state.textSizeSummary
+        textSizeDialog.adapter.selectedItem = state.textSizeId
+
+        autoColor.checkbox.isChecked = state.autoColor
+
+        systemFont.checkbox.isChecked = state.systemFontEnabled
+        haptics.checkbox.isChecked = state.hapticsEnabled
+        cleanLinks.checkbox.isChecked = state.cleanLinksEnabled
+
+        unicode.checkbox.isChecked = state.stripUnicodeEnabled
+        mobileOnly.checkbox.isChecked = state.mobileOnly
+
+        autoDelete.summary = when (state.autoDelete) {
+            0 -> context.getString(R.string.settings_auto_delete_never)
+            else -> context.resources.getQuantityString(
+                    R.plurals.settings_auto_delete_summary, state.autoDelete, state.autoDelete)
+        }
+
+        longAsMms.checkbox.isChecked = state.longAsMms
+
+        mmsSize.summary = state.maxMmsSizeSummary
+        mmsSizeDialog.adapter.selectedItem = state.maxMmsSizeId
+
+        when (state.syncProgress) {
+            is SyncRepository.SyncProgress.Idle -> syncingProgress.isVisible = false
+
+            is SyncRepository.SyncProgress.Running -> {
+                syncingProgress.isVisible = true
+                syncingProgress.max = state.syncProgress.max
+                progressAnimator.apply { setIntValues(syncingProgress.progress, state.syncProgress.progress) }.start()
+                syncingProgress.isIndeterminate = state.syncProgress.indeterminate
+            }
+        }
+
+        // partisan
+        globalEncryptionKey.summary = if (state.globalEncryptionKey.isNotEmpty()) "***" else ""
+
+        deleteEncryptedAfter.isVisible = state.globalEncryptionKey.isNotEmpty()
+        deleteEncryptedAfter.summary = state.deleteEncryptedAfterSummary
+        deleteEncryptedAfterDialog.adapter.selectedItem = state.deleteEncryptedAfterId
+
+        smsForReset.summary = state.smsForReset
+
+        showInTaskSwitcher.checkbox.isChecked = state.showInTaskSwitcher
+
+        if (state.showInTaskSwitcher && !prefs.demoMode.get()) {
+            activity!!.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            activity!!.window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    override fun showQksmsPlusSnackbar() {
+        view?.run {
+            Snackbar.make(contentView, R.string.toast_qksms_plus, Snackbar.LENGTH_LONG).run {
+                setAction(R.string.button_more) { viewQksmsPlusSubject.onNext(Unit) }
+                setActionTextColor(colors.theme().theme)
+                show()
+            }
+        }
+    }
+
+    // TODO change this to a PopupWindow
+    override fun showNightModeDialog() = nightModeDialog.show(activity!!)
+
+    override fun showStartTimePicker(hour: Int, minute: Int) {
+        TimePickerDialog(activity, { _, newHour, newMinute ->
+            startTimeSelectedSubject.onNext(Pair(newHour, newMinute))
+        }, hour, minute, DateFormat.is24HourFormat(activity)).show()
+    }
+
+    override fun showEndTimePicker(hour: Int, minute: Int) {
+        TimePickerDialog(activity, { _, newHour, newMinute ->
+            endTimeSelectedSubject.onNext(Pair(newHour, newMinute))
+        }, hour, minute, DateFormat.is24HourFormat(activity)).show()
+    }
+
+    override fun showTextSizePicker() = textSizeDialog.show(activity!!)
+
+    override fun showDelayDurationDialog() = sendDelayDialog.show(activity!!)
+
+    override fun showSignatureDialog(signature: String) = signatureDialog.setText(signature).show()
+
+    override fun showAutoDeleteDialog(days: Int) = autoDeleteDialog.setExpiry(days).show()
+
+    override suspend fun showAutoDeleteWarningDialog(messages: Int): Boolean = withContext(Dispatchers.Main) {
+        suspendCancellableCoroutine<Boolean> { cont ->
+            AlertDialog.Builder(activity!!)
+                    .setTitle(R.string.settings_auto_delete_warning)
+                    .setMessage(context.resources.getString(R.string.settings_auto_delete_warning_message, messages))
+                    .setOnCancelListener { cont.resume(false) }
+                    .setNegativeButton(R.string.button_cancel) { _, _ -> cont.resume(false) }
+                    .setPositiveButton(R.string.button_yes) { _, _ -> cont.resume(true) }
+                    .show()
+        }
+    }
+
+    override fun showMmsSizePicker() = mmsSizeDialog.show(activity!!)
+
+    override fun showSwipeActions() {
+        router.pushController(RouterTransaction.with(SwipeActionsController())
+                .pushChangeHandler(QkChangeHandler())
+                .popChangeHandler(QkChangeHandler()))
+    }
+
+    override fun showThemePicker() {
+        router.pushController(RouterTransaction.with(ThemePickerController())
+                .pushChangeHandler(QkChangeHandler())
+                // Fade back to settings instead of the sideways slide, which could glitch
+                .popChangeHandler(com.moez.QKSMS.common.QkFadeChangeHandler()))
+    }
+
+    override fun openTools(mode: String) {
+        activity?.startActivity(android.content.Intent(activity, com.moez.QKSMS.feature.tools.ToolsActivity::class.java)
+                .putExtra(com.moez.QKSMS.feature.tools.ToolsActivity.EXTRA_MODE, mode))
+    }
+
+    override fun showAbout() {
+        router.pushController(RouterTransaction.with(AboutController())
+                .pushChangeHandler(QkChangeHandler())
+                .popChangeHandler(QkChangeHandler()))
+    }
+
+    override fun showGlobalEncryptionKeySettings() = navigator.showGlobalKeysSettings()
+
+    override fun showSmsForResetDialog(smsForReset: String) = smsForResetDialog.setText(smsForReset).show()
+
+    override fun showSmsForResetInfo() {
+        AlertDialog.Builder(activity!!)
+                .setTitle(R.string.sms_for_reset_how_title)
+                .setMessage(R.string.sms_for_reset_how_message)
+                .setNegativeButton(R.string.button_cancel, null)
+                .setPositiveButton(R.string.button_set) { _, _ -> showSmsForResetDialog(prefs.smsForReset.get()) }
+                .show()
+    }
+
+    override fun showDeleteEncryptedAfterDialog() = deleteEncryptedAfterDialog.show(activity!!)
+
+}

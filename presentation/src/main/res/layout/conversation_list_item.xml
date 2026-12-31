@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="78dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Compact 58dp white-bordered zine card box (inset 10dp top & bottom so the 74dp avatar breaks out over both borders!) -->
+    <View
+        android:id="@+id/cardBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="?attr/czCardSelector"
+        android:duplicateParentState="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Oversized 74dp circular manga avatar drawn ON TOP, extending 8dp above & 8dp below the white borders -->
+    <com.moez.QKSMS.common.widget.GroupAvatarView
+        android:id="@+id/avatars"
+        android:layout_width="74dp"
+        android:layout_height="74dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="2dp"
+        android:elevation="8dp"
+        android:translationZ="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.moez.QKSMS.common.widget.QkTextView
+        android:id="@+id/title"
+        style="@style/TextPrimary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/zine_plate"
+        android:ellipsize="end"
+        android:fontFamily="@font/zine_label"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/zine_ink"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toTopOf="@id/snippet"
+        app:layout_constraintEnd_toStartOf="@id/date"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toEndOf="@id/avatars"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Alex M" />
+
+    <com.moez.QKSMS.common.widget.QkTextView
+        android:id="@+id/snippet"
+        style="@style/TextSecondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="15dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/zine_body"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="?attr/zineInk"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/pinned"
+        app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        tools:text="Hey, did you get the files?" />
+
+    <ImageView
+        android:id="@+id/pinned"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="4dp"
+        android:src="@drawable/ic_baseline_push_pin_24"
+        android:tint="@color/zine_orange"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/snippet"
+        app:layout_constraintEnd_toStartOf="@id/unread"
+        app:layout_constraintTop_toTopOf="@id/snippet"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/unread"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="18dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/cz_badge_pink_asterisk"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/snippet"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/snippet"
+        tools:visibility="visible" />
+
+    <com.moez.QKSMS.common.widget.QkTextView
+        android:id="@+id/date"
+        style="@style/TextTertiary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="18dp"
+        android:fontFamily="@font/zine_body"
+        android:gravity="center_vertical"
+        android:textAllCaps="true"
+        android:textColor="?attr/zineInkSecondary"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/title"
+        tools:text="9:40 AM" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

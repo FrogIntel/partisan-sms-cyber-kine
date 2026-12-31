@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Torn pink tape strip, used as a label/decorative background -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/zine_pink" />
+    <corners android:radius="1dp" />
+</shape>

@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2019 Moez Bhatti <moez.bhatti@gmail.com>
+  ~
+  ~ This file is part of QKSMS.
+  ~
+  ~ QKSMS is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ QKSMS is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/contentView"
+    android:background="?attr/zineBackground"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/preferences"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:id="@+id/partisanSettingsCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/cz_9_tape_orange"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
+            android:text="@string/settings_category_hidden"
+            android:textAllCaps="true"
+            android:textColor="?attr/zineInk"
+            android:textSize="24sp" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/globalEncryptionKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_lock_24dp"
+            app:title="@string/settings_global_encryption_key_title" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/deleteEncryptedAfter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_av_timer_black_24dp"
+            app:title="@string/settings_delete_encrypted_after_title"
+            tools:summary="@string/settings_delete_encrypted_after_default" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/smsForReset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_cancel_black_24dp"
+            app:summary="@string/sms_for_reset_summary"
+            app:title="@string/sms_for_reset" />
+
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/showInTaskSwitcher"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_person_black_24dp"
+            app:title="@string/show_in_task_switcher"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/cz_9_tape_pink"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
+            android:text="@string/settings_category_appearance"
+            android:textAllCaps="true"
+            android:textColor="?attr/zineInk"
+            android:textSize="24sp" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_color_lens_black_24dp"
+            app:title="@string/settings_theme_title"
+            app:widget="@layout/settings_theme_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/night"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_invert_colors_black_24dp"
+            app:title="@string/settings_night_title"
+            tools:summary="Automatic" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:title="@string/settings_black_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/nightStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:title="@string/settings_night_start_title"
+            tools:summary="6:00PM" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/nightEnd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:title="@string/settings_night_end_title"
+            tools:summary="9:00AM" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/textSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_format_size_black_24dp"
+            app:title="@string/settings_text_size_title" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/autoColor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_person_black_24dp"
+            app:title="@string/settings_automatic_colors_title"
+            app:widget="@layout/settings_switch_widget" />
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/demoMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/cz_ic_bolt"
+            app:summary="Fill Inbox &amp; chat with sample Cyber-Zine data (no real SMS touched)"
+            app:title="Demo Mode"
+            app:widget="@layout/settings_switch_widget" />
+
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/systemFont"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_title_black_24dp"
+            app:title="@string/settings_system_font_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/haptics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_vibrate_black_24dp"
+            app:summary="@string/settings_haptics_summary"
+            app:title="@string/settings_haptics_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/cleanLinks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_link_black_24dp"
+            app:summary="@string/settings_clean_links_summary"
+            app:title="@string/settings_clean_links_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/cleanLinksTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_link_black_24dp"
+            app:summary="Copy-paste examples and a test sent to your own number"
+            app:title="Strip link trackers: examples &amp; test" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="?android:attr/divider" />
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="8dp"
+            android:id="@+id/settingsGeneralHeader"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
+            android:text="@string/settings_category_general"
+            android:textAllCaps="true"
+            android:textColor="@color/zine_ink"
+            android:textSize="24sp" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/notifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_notifications_black_24dp"
+            app:title="@string/settings_notifications_title" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/autoEmoji"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:title="@string/settings_auto_emoji_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/clipboardClear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_content_copy_black_24dp"
+            app:title="Clear copied text"
+            tools:summary="After 4 minutes" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/delayed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_av_timer_black_24dp"
+            app:title="@string/settings_delayed_title"
+            tools:summary="No delay" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/swipeActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:icon="@drawable/ic_clear_all_black_24dp"
+            app:summary="@string/settings_swipe_actions_summary"
+            app:title="@string/settings_swipe_actions" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/delivery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_check_white_24dp"
+            app:summary="@string/settings_delivery_summary"
+            app:title="@string/settings_delivery_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/signature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_short_text_black_24dp"
+            app:title="@string/settings_signature_title" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/unicode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_translate_black_24dp"
+            app:summary="@string/settings_unicode_summary"
+            app:title="@string/settings_unicode_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/mobileOnly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_smartphone_black_24dp"
+            app:summary="@string/settings_mobile_summary"
+            app:title="@string/settings_mobile_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/autoDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_baseline_history_toggle_off_24"
+            app:title="@string/settings_auto_delete"
+            tools:summary="Never" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/longAsMms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_message_black_24dp"
+            app:summary="@string/settings_long_as_mms_summary"
+            app:title="@string/settings_long_as_mms_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/mmsSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:icon="@drawable/ic_photo_size_select_actual_black_24dp"
+            app:title="@string/settings_mms_size_title"
+            tools:summary="100KB" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="?android:attr/divider" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/sync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_sync_black_24dp"
+            app:summary="@string/settings_sync_summary"
+            app:title="@string/settings_sync_title" />
+
+        <ProgressBar
+            android:id="@+id/syncingProgress"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="72dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:indeterminate="true"
+            app:layout_constraintBottom_toBottomOf="parent" />
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/cz_9_tape_cream"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="16dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="5dp"
+            android:text="ABOUT P-SMS"
+            android:textColor="@color/zine_pink"
+            android:textSize="22sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp">
+
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/avatar_zine_03" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <com.moez.QKSMS.common.widget.QkTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/zine_label"
+                    android:text="P-SMS CYBER-ZINE"
+                    android:textColor="?attr/zineInk"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <com.moez.QKSMS.common.widget.QkTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/zine_body"
+                    android:letterSpacing="0.06"
+                    android:text="E2EE • OTR • YOURS"
+                    android:textColor="?attr/zineInk"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+                <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/spamTools"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_block_white_24dp"
+            app:summary="On-device rules: list, filter, select, block, not-spam, purge"
+            app:title="Spam filter &amp; spam manager" />
+
+        <com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/blockedBackup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_archive_white_24dp"
+            app:summary="Export or import blocked numbers and conversations"
+            app:title="Blocked list backup" />
+
+<com.moez.QKSMS.common.widget.PreferenceView
+            android:id="@+id/about"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_info_black_24dp"
+            app:title="@string/settings_about_title"
+            tools:summary="Version 3.0.7" />
+
+    </LinearLayout>
+
+</ScrollView>

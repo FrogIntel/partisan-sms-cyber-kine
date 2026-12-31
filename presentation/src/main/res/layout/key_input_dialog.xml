@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.moez.QKSMS.common.widget.MaxHeightScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:scrollbars="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnGenerateKey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_sync_black_24dp"
+                android:contentDescription="@string/button_generate"
+                android:tint="?android:attr/textColorPrimary" />
+
+            <com.moez.QKSMS.common.widget.QkEditText
+                android:id="@+id/field"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:maxLength="64"
+                android:padding="16dp"
+                android:textStyle="bold"
+                app:textSize="dialog"
+                tools:hint="Enter something" />
+
+        </LinearLayout>
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:id="@+id/btnCopyKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:padding="10dp"
+            android:text="@string/key_copy_button"
+            android:textAllCaps="true"
+            android:textStyle="bold"
+            app:textSize="dialog" />
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/key_description"
+            android:textColor="?android:attr/textColorPrimary"
+            app:textSize="dialog" />
+
+        <com.moez.QKSMS.common.widget.QkTextView
+            android:id="@+id/keyHowTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="24dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="@string/key_how_title"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textStyle="bold"
+            app:textSize="dialog" />
+
+            <LinearLayout
+                android:id="@+id/keyHowBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+    </LinearLayout>
+</com.moez.QKSMS.common.widget.MaxHeightScrollView>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="AppBaseTheme" />
+
+    <style name="AppBaseTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:divider">@color/zine_divider</item>
+        <item name="android:navigationBarColor">@color/zine_bg</item>
+        <item name="android:queryBackground">@color/zine_card</item>
+        <item name="android:statusBarColor">@color/zine_bg</item>
+        <item name="android:textColorPrimary">@color/zine_white</item>
+        <item name="android:textColorSecondary">@color/zine_muted</item>
+        <item name="android:textColorTertiary">@color/zine_muted</item>
+        <item name="android:windowBackground">@color/zine_bg</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="actionBarPopupTheme">@style/PopupTheme</item>
+        <item name="bubbleColor">@color/zine_card</item>
+        <item name="colorPrimary">@color/zine_bg</item>
+        <item name="colorPrimaryDark">@color/zine_bg</item>
+        <item name="colorAccent">@color/zine_lime</item>
+        <item name="selectableItemBackground">@drawable/ripple_dark</item>
+        <item name="switchThumbEnabled">@color/zine_cream</item>
+        <item name="switchThumbDisabled">@color/zine_muted</item>
+        <item name="switchTrackEnabled">@color/zine_pink</item>
+        <item name="switchTrackDisabled">@color/zine_divider</item>
+        <item name="zineBackground">@color/zine_bg</item>
+        <item name="zineCard">@color/zine_card</item>
+        <item name="zineDivider">@color/zine_divider</item>
+        <item name="zineInk">@color/zine_white</item>
+        <item name="zineInkSecondary">@color/zine_muted</item>
+        <item name="zineAccentInk">@color/zine_lime</item>
+        <item name="android:textColorHighlight">@color/zineHighlightDark</item>
+        <item name="czCardBox">@drawable/cz_9_box_black_white</item>
+        <item name="czCardSelector">@drawable/cz_card_selector</item>
+        <item name="windowActionBar">false</item>
+    </style>
+
+    <style name="AppThemeDialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:textColorPrimary">@color/zine_white</item>
+        <item name="android:textColorSecondary">@color/zine_muted</item>
+        <item name="android:textColorTertiary">@color/zine_muted</item>
+        <item name="android:windowBackground">@color/zine_card</item>
+        <item name="actionBarPopupTheme">@style/PopupTheme</item>
+        <item name="bubbleColor">@color/zine_card</item>
+        <item name="colorPrimary">@color/zine_bg</item>
+        <item name="colorPrimaryDark">@color/zine_bg</item>
+        <item name="colorAccent">@color/zine_lime</item>
+        <item name="selectableItemBackground">@drawable/ripple_dark</item>
+        <item name="windowActionBar">false</item>
+    </style>
+
+    <style name="PopupTheme" parent="ThemeOverlay.AppCompat">
+        <item name="android:colorBackground">@color/zine_card</item>
+        <item name="android:textColor">@color/zine_white</item>
+    </style>
+
+    <style name="AppTheme.Black" parent="AppBaseTheme" />
+    <style name="AppThemeDialog.Black" parent="AppThemeDialog" />
+    <style name="PopupTheme.Black" parent="PopupTheme" />
+
+    <!-- Light packs stay light even when the system is in night mode. -->
+    <style name="AppLightBaseTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:divider">@color/zine_light_divider</item>
+        <item name="android:navigationBarColor">@color/zine_light_bg</item>
+        <item name="android:queryBackground">@color/zine_light_card</item>
+        <item name="android:statusBarColor">@color/zine_light_bg</item>
+        <item name="android:textColorPrimary">@color/zine_light_ink</item>
+        <item name="android:textColorSecondary">@color/zine_light_ink_secondary</item>
+        <item name="android:textColorTertiary">@color/zine_light_ink_secondary</item>
+        <item name="android:windowBackground">@color/zine_light_bg</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="actionBarPopupTheme">@style/PopupTheme.Light</item>
+        <item name="bubbleColor">@color/zine_light_card</item>
+        <item name="colorPrimary">@color/zine_light_bg</item>
+        <item name="colorPrimaryDark">@color/zine_light_bg</item>
+        <item name="colorAccent">@color/zine_lime</item>
+        <item name="isLightTheme">true</item>
+        <item name="selectableItemBackground">@drawable/ripple</item>
+        <item name="switchThumbEnabled">@color/zine_light_card</item>
+        <item name="switchThumbDisabled">@color/zine_light_ink_secondary</item>
+        <item name="switchTrackEnabled">@color/zine_pink</item>
+        <item name="switchTrackDisabled">@color/zine_light_divider</item>
+        <item name="zineBackground">@color/zine_light_bg</item>
+        <item name="zineCard">@color/zine_light_card</item>
+        <item name="zineDivider">@color/zine_light_divider</item>
+        <item name="zineInk">@color/zine_light_ink</item>
+        <item name="zineInkSecondary">@color/zine_light_ink_secondary</item>
+        <item name="zineAccentInk">@color/zine_light_ink</item>
+        <item name="android:textColorHighlight">@color/zineHighlightLight</item>
+        <item name="czCardBox">@drawable/cz_9_box_black_white_light</item>
+        <item name="czCardSelector">@drawable/cz_card_selector_light</item>
+        <item name="windowActionBar">false</item>
+    </style>
+    <style name="AppTheme.Light" parent="AppLightBaseTheme" />
+    <style name="AppThemeDialog.Light" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:textColorPrimary">@color/zine_light_ink</item>
+        <item name="android:textColorSecondary">@color/zine_light_ink_secondary</item>
+        <item name="android:textColorTertiary">@color/zine_light_ink_secondary</item>
+        <item name="android:windowBackground">@color/zine_light_card</item>
+        <item name="actionBarPopupTheme">@style/PopupTheme.Light</item>
+        <item name="bubbleColor">@color/zine_light_card</item>
+        <item name="colorPrimary">@color/zine_light_bg</item>
+        <item name="colorPrimaryDark">@color/zine_light_bg</item>
+        <item name="colorAccent">@color/zine_lime</item>
+        <item name="isLightTheme">true</item>
+        <item name="selectableItemBackground">@drawable/ripple</item>
+        <item name="zineBackground">@color/zine_light_bg</item>
+        <item name="zineCard">@color/zine_light_card</item>
+        <item name="zineDivider">@color/zine_light_divider</item>
+        <item name="zineInk">@color/zine_light_ink</item>
+        <item name="zineInkSecondary">@color/zine_light_ink_secondary</item>
+        <item name="zineAccentInk">@color/zine_light_ink</item>
+        <item name="android:textColorHighlight">@color/zineHighlightLight</item>
+        <item name="czCardBox">@drawable/cz_9_box_black_white_light</item>
+        <item name="czCardSelector">@drawable/cz_card_selector_light</item>
+        <item name="windowActionBar">false</item>
+    </style>
+    <style name="PopupTheme.Light" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">@color/zine_light_card</item>
+        <item name="android:textColor">@color/zine_light_ink</item>
+    </style>
+</resources>

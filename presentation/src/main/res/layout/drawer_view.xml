@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/zineBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/zineBackground"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="20dp">
+
+        <!-- Cyber-Zine Drawer Header matching screen1_side_drawer.jpg -->
+        <LinearLayout
+            android:id="@+id/drawerHeaderBrand"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/drawerHeaderLock"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/cz_ic_lock_black" />
+
+                <com.moez.QKSMS.common.widget.QkTextView
+                    android:id="@+id/drawerHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/zine_display"
+                    android:includeFontPadding="false"
+                    android:text="P-SMS"
+                    android:textColor="@color/zine_ink"
+                    android:textSize="44sp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:adjustViewBounds="true"
+                android:rotation="-3"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_badge_on_grid_e2e" />
+
+        </LinearLayout>
+
+        <!-- INBOX -->
+        <LinearLayout
+            android:id="@+id/inbox"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/cz_drawer_row_selector"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/inboxIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_lock_lime" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/inboxLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_inbox"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- ARCHIVED -->
+        <LinearLayout
+            android:id="@+id/archived"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/cz_drawer_row_selector"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/archivedIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_shield_lock" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/archivedLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_archived"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- DRAFTS -->
+        <LinearLayout
+            android:id="@+id/drafts"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/cz_drawer_row_selector"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/draftsIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_shield_lock" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/draftsLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_drafts"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- BACKUP & RESTORE -->
+        <LinearLayout
+            android:id="@+id/backup"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_cube" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/backup_title"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/plusBadge1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cz_9_tape_orange"
+                android:padding="4dp"
+                android:text="@string/title_qksms_plus"
+                android:textColor="@color/zine_ink"
+                android:textStyle="bold"
+                app:textSize="tertiary" />
+
+        </LinearLayout>
+
+        <!-- SCHEDULED -->
+        <LinearLayout
+            android:id="@+id/scheduled"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_badge_pink_asterisk" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_scheduled"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/plusBadge2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cz_9_tape_orange"
+                android:padding="4dp"
+                android:text="@string/title_qksms_plus"
+                android:textColor="@color/zine_ink"
+                android:textStyle="bold"
+                app:textSize="tertiary" />
+
+        </LinearLayout>
+
+        <!-- BLOCKING -->
+        <LinearLayout
+            android:id="@+id/blocking"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/blockingIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_skull" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_blocking"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Hot-magenta torn tape divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/cz_9_tape_pink" />
+
+        <!-- SETTINGS -->
+        <LinearLayout
+            android:id="@+id/settings"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/settingsIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_bolt" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_settings"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- DONATE / PLUS -->
+        <LinearLayout
+            android:id="@+id/plus"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_envelope" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_plus"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- HELP & FEEDBACK -->
+        <LinearLayout
+            android:id="@+id/help"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_warning" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_help"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- INVITE FRIENDS -->
+        <LinearLayout
+            android:id="@+id/invite"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_globe" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/zine_label"
+                android:lines="1"
+                android:text="@string/drawer_invite"
+                android:textAllCaps="true"
+                android:textColor="?attr/zineInk"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Preserved Plus Banner -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/plusBanner"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="10dp"
+            android:background="?attr/czCardBox"
+            android:foreground="?attr/selectableItemBackground"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/plusIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cz_ic_envelope"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/plusTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:fontFamily="@font/zine_label"
+                android:text="@string/drawer_plus_banner_title"
+                android:textColor="?attr/zineAccentInk"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/plusNext"
+                app:layout_constraintStart_toEndOf="@id/plusIcon"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textSize="primary" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/plusSummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/drawer_plus_banner_summary"
+                android:textColor="?attr/zineInkSecondary"
+                app:layout_constraintEnd_toEndOf="@id/plusTitle"
+                app:layout_constraintStart_toStartOf="@id/plusTitle"
+                app:layout_constraintTop_toBottomOf="@id/plusTitle"
+                app:textSize="secondary" />
+
+            <ImageView
+                android:id="@+id/plusNext"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_chevron_right_black_24dp"
+                android:tint="?attr/zineInk"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Preserved Rate Layout -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rateLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="?attr/czCardBox">
+
+            <ImageView
+                android:id="@+id/rateIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="14dp"
+                android:src="@drawable/cz_badge_pink_asterisk"
+                app:layout_constraintBottom_toBottomOf="@id/rateSummary"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/rateTitle" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/rateTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="14dp"
+                android:fontFamily="@font/zine_label"
+                android:text="@string/rate_title"
+                android:textColor="?attr/zineInk"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/rateIcon"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textSize="primary" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/rateSummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="14dp"
+                android:text="@string/rate_summary"
+                android:textColor="?attr/zineInkSecondary"
+                app:layout_constraintEnd_toEndOf="@id/rateTitle"
+                app:layout_constraintStart_toStartOf="@id/rateTitle"
+                app:layout_constraintTop_toBottomOf="@id/rateTitle"
+                app:textSize="secondary" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/rateDismiss"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:text="@string/rate_dismiss"
+                android:textColor="?attr/zineInkSecondary"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/rateOkay"
+                app:layout_constraintTop_toBottomOf="@id/rateSummary"
+                app:textSize="secondary" />
+
+            <com.moez.QKSMS.common.widget.QkTextView
+                android:id="@+id/rateOkay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:padding="12dp"
+                android:text="@string/rate_okay"
+                android:textColor="?attr/zineAccentInk"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rateSummary"
+                app:textSize="secondary" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+</ScrollView>

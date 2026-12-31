@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cyber-Zine Pop key QR scanner. zxing draws the camera preview; the overlay draws the zine frame. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <com.journeyapps.barcodescanner.DecoratedBarcodeView
+        android:id="@+id/zxing_barcode_scanner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:zxing_preview_scaling_strategy="centerCrop"
+        app:zxing_use_texture_view="true" />
+
+    <com.moez.QKSMS.feature.keysettings.ZineScannerOverlay
+        android:id="@+id/scanOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/scanTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp">
+
+        <TextView
+            android:id="@+id/scanBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:backgroundTint="#FFF3EEE2"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="#FF111111"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/scan_key_back" />
+
+        <TextView
+            android:id="@+id/scanTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:rotation="-2"
+            android:text="@string/scan_key_title"
+            android:textAllCaps="true"
+            android:textColor="#FF111111"
+            android:textSize="28sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/scanHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="56dp"
+        android:background="@drawable/cz_9_slab_tintable"
+        android:fontFamily="@font/zine_label"
+        android:gravity="center"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:text="@string/scan_key_hint"
+        android:textAllCaps="true"
+        android:textColor="#FF111111"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:id="@+id/scanDenied"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:background="@drawable/cz_9_slab_tintable"
+        android:backgroundTint="#FFF3EEE2"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/scanDeniedTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:backgroundTint="#FFF0288C"
+            android:fontFamily="@font/zine_display"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:rotation="-2"
+            android:text="@string/scan_key_denied_title"
+            android:textAllCaps="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="26sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/zine_body"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/scan_key_denied"
+            android:textColor="#FF111111"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/scanAllow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:backgroundTint="#FFC6F100"
+            android:fontFamily="@font/zine_label"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="@string/scan_key_allow"
+            android:textAllCaps="true"
+            android:textColor="#FF111111"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/scanAppSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/cz_9_slab_tintable"
+            android:backgroundTint="#FFF47E14"
+            android:fontFamily="@font/zine_label"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="@string/scan_key_settings"
+            android:textAllCaps="true"
+            android:textColor="#FF111111"
+            android:textSize="16sp" />
+    </LinearLayout>
+</FrameLayout>
