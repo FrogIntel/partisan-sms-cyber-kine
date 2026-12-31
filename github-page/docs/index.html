@@ -169,9 +169,24 @@
     .shot:nth-child(3) { --tilt: -1deg; }
     .shot:hover { z-index: 1; transform: rotate(0) scale(1.025); }
     .shot a { display: block; overflow: hidden; background: #222; }
-    .shot img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+    .shot img { width: 100%; aspect-ratio: 9 / 19; object-fit: cover; }
     .shot figcaption { padding: 10px 3px 1px; font-size: 14px; font-weight: 850; }
     .old-shot { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .screenshot-groups { display: grid; gap: 14px; }
+    .gallery-group {
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      background: var(--card);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .gallery-group summary {
+      padding: 13px 17px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 950;
+    }
+    .gallery-group[open] summary { background: var(--lime); }
+    .gallery-group-content { padding: 14px; }
 
     .features {
       display: grid;
@@ -263,6 +278,7 @@
       .hero-copy { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
       .hero-icon { display: none; }
       .gallery { gap: 12px; }
+      .gallery-group-content { padding: 10px; }
       .features, .install-grid { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .showcase-card { padding: 11px; }
@@ -321,25 +337,105 @@
     <section id="screenshots" class="wrap" aria-labelledby="screenshots-title">
       <div class="section-heading">
         <h2 id="screenshots-title">Inside the app</h2>
-        <p>Cyber-Zine screens, message styling, and the launcher. Screenshots use invented demo content; the About screens are from an earlier build.</p>
+        <p>78 screenshots from the supplied showcase HTML, grouped by app area. Conversation names and messages shown are invented demo content; some screens may differ from the current revision.</p>
       </div>
-      <div class="gallery">
-        <figure class="shot">
-          <a href="assets/existing-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/existing-01.webp" alt="Demo conversation with vivid pink message cards" loading="lazy"></a>
-          <figcaption>Messages with a loud, high-contrast look</figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="assets/existing-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/existing-02.webp" alt="P-SMS About screen in a light theme" loading="lazy"></a>
-          <figcaption>Light theme <span class="old-shot">· earlier build</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="assets/existing-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/existing-03.webp" alt="P-SMS About screen in a dark theme" loading="lazy"></a>
-          <figcaption>Dark theme <span class="old-shot">· earlier build</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="assets/existing-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/existing-04.webp" alt="P-SMS app icon in the Android app launcher" loading="lazy"></a>
-          <figcaption>Find P-SMS on your home screen</figcaption>
-        </figure>
+      <div class="screenshot-groups">
+      <details class="gallery-group" open><summary>Inbox overview · 2 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/overview-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/overview-01.webp" alt="P-SMS inbox with the shield badge" loading="lazy" decoding="async"></a><figcaption>P-SMS inbox with the shield badge</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/overview-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/overview-02.webp" alt="P-SMS inbox with the NEW badge" loading="lazy" decoding="async"></a><figcaption>P-SMS inbox with the NEW badge</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group" open><summary>App screens · 14 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/app-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-01.webp" alt="Inbox" loading="lazy" decoding="async"></a><figcaption>Inbox</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-02.webp" alt="Chat" loading="lazy" decoding="async"></a><figcaption>Chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-03.webp" alt="Side menu" loading="lazy" decoding="async"></a><figcaption>Side menu</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-04.webp" alt="Settings" loading="lazy" decoding="async"></a><figcaption>Settings</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-05.webp" alt="Inbox" loading="lazy" decoding="async"></a><figcaption>Inbox</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-06.webp" alt="Chat" loading="lazy" decoding="async"></a><figcaption>Chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-07.webp" alt="Side menu" loading="lazy" decoding="async"></a><figcaption>Side menu</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-08.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-08.webp" alt="Settings" loading="lazy" decoding="async"></a><figcaption>Settings</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-09.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-09.webp" alt="Chat" loading="lazy" decoding="async"></a><figcaption>Chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-10.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-10.webp" alt="Chat" loading="lazy" decoding="async"></a><figcaption>Chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-11.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-11.webp" alt="Theme picker" loading="lazy" decoding="async"></a><figcaption>Theme picker</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-12.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-12.webp" alt="Theme picker" loading="lazy" decoding="async"></a><figcaption>Theme picker</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-13.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-13.webp" alt="Settings" loading="lazy" decoding="async"></a><figcaption>Settings</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/app-14.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/app-14.webp" alt="Settings" loading="lazy" decoding="async"></a><figcaption>Settings</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group" open><summary>Nine Cyber-Zine themes · 9 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/themes-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-01.webp" alt="P-SMS Acid" loading="lazy" decoding="async"></a><figcaption>P-SMS Acid</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-02.webp" alt="Midnight Navy" loading="lazy" decoding="async"></a><figcaption>Midnight Navy</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-03.webp" alt="Neon Arcade" loading="lazy" decoding="async"></a><figcaption>Neon Arcade</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-04.webp" alt="Paper Terminal" loading="lazy" decoding="async"></a><figcaption>Paper Terminal</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-05.webp" alt="Vaporwave" loading="lazy" decoding="async"></a><figcaption>Vaporwave</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-06.webp" alt="Sunset" loading="lazy" decoding="async"></a><figcaption>Sunset</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-07.webp" alt="Forest" loading="lazy" decoding="async"></a><figcaption>Forest</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-08.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-08.webp" alt="Bubblegum" loading="lazy" decoding="async"></a><figcaption>Bubblegum</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/themes-09.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/themes-09.webp" alt="Monochrome" loading="lazy" decoding="async"></a><figcaption>Monochrome</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Encryption, scheduling, and updates · 13 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/updates-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-01.webp" alt="Shield badge" loading="lazy" decoding="async"></a><figcaption>Shield badge</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-02.webp" alt="Shield badge, dark theme" loading="lazy" decoding="async"></a><figcaption>Shield badge, dark theme</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-03.webp" alt="NEW badge" loading="lazy" decoding="async"></a><figcaption>NEW badge</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-04.webp" alt="NEW opens the unread chat" loading="lazy" decoding="async"></a><figcaption>NEW opens the unread chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-05.webp" alt="Shield opens the key screen" loading="lazy" decoding="async"></a><figcaption>Shield opens the key screen</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-06.webp" alt="Vibration switch: on" loading="lazy" decoding="async"></a><figcaption>Vibration switch: on</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-07.webp" alt="Vibration switch: off" loading="lazy" decoding="async"></a><figcaption>Vibration switch: off</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-08.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-08.webp" alt="Scheduled message: Contacts" loading="lazy" decoding="async"></a><figcaption>Scheduled message: Contacts</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-09.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-09.webp" alt="Scheduled message: Messages" loading="lazy" decoding="async"></a><figcaption>Scheduled message: Messages</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-10.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-10.webp" alt="Conversation picked" loading="lazy" decoding="async"></a><figcaption>Conversation picked</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-11.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-11.webp" alt="Encryption key screen" loading="lazy" decoding="async"></a><figcaption>Encryption key screen</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-12.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-12.webp" alt="How it works" loading="lazy" decoding="async"></a><figcaption>How it works</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/updates-13.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/updates-13.webp" alt="QR scanner" loading="lazy" decoding="async"></a><figcaption>QR scanner</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Inbox filters · 8 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/filters-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-01.webp" alt="Advanced filters" loading="lazy" decoding="async"></a><figcaption>Advanced filters</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-02.webp" alt="Advanced filters" loading="lazy" decoding="async"></a><figcaption>Advanced filters</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-03.webp" alt="Advanced filters" loading="lazy" decoding="async"></a><figcaption>Advanced filters</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-04.webp" alt="Deliveries only" loading="lazy" decoding="async"></a><figcaption>Deliveries only</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-05.webp" alt="Archived" loading="lazy" decoding="async"></a><figcaption>Archived</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-06.webp" alt="Locked" loading="lazy" decoding="async"></a><figcaption>Locked</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-07.webp" alt="Blocked" loading="lazy" decoding="async"></a><figcaption>Blocked</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/filters-08.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/filters-08.webp" alt="Scheduled" loading="lazy" decoding="async"></a><figcaption>Scheduled</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Link tracker cleanup · 7 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/links-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-01.webp" alt="Try it here" loading="lazy" decoding="async"></a><figcaption>Try it here</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-02.webp" alt="Try it and text yourself" loading="lazy" decoding="async"></a><figcaption>Try it and text yourself</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-03.webp" alt="Link trackers" loading="lazy" decoding="async"></a><figcaption>Link trackers</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-04.webp" alt="Link trackers" loading="lazy" decoding="async"></a><figcaption>Link trackers</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-05.webp" alt="Clean links in the chat" loading="lazy" decoding="async"></a><figcaption>Clean links in the chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-06.webp" alt="Clean links in the chat" loading="lazy" decoding="async"></a><figcaption>Clean links in the chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/links-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/links-07.webp" alt="The clean link opens" loading="lazy" decoding="async"></a><figcaption>The clean link opens</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Spam manager and blocking · 14 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/spam-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-01.webp" alt="1. Caught texts" loading="lazy" decoding="async"></a><figcaption>1. Caught texts</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-02.webp" alt="2. Select all" loading="lazy" decoding="async"></a><figcaption>2. Select all</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-03.webp" alt="3. Purge" loading="lazy" decoding="async"></a><figcaption>3. Purge</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-04.webp" alt="4. All clear" loading="lazy" decoding="async"></a><figcaption>4. All clear</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-05.webp" alt="Spam manager" loading="lazy" decoding="async"></a><figcaption>Spam manager</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-06.webp" alt="Spam manager" loading="lazy" decoding="async"></a><figcaption>Spam manager</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-07.webp" alt="Spam manager" loading="lazy" decoding="async"></a><figcaption>Spam manager</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-08.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-08.webp" alt="Spam manager" loading="lazy" decoding="async"></a><figcaption>Spam manager</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-09.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-09.webp" alt="Blocked messages" loading="lazy" decoding="async"></a><figcaption>Blocked messages</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-10.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-10.webp" alt="Bulk select" loading="lazy" decoding="async"></a><figcaption>Bulk select</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-11.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-11.webp" alt="Bulk select" loading="lazy" decoding="async"></a><figcaption>Bulk select</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-12.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-12.webp" alt="Blocked numbers" loading="lazy" decoding="async"></a><figcaption>Blocked numbers</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-13.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-13.webp" alt="Save and restore" loading="lazy" decoding="async"></a><figcaption>Save and restore</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/spam-14.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/spam-14.webp" alt="Save and restore" loading="lazy" decoding="async"></a><figcaption>Save and restore</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Message deletion · 7 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/messages-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-01.webp" alt="Selected message" loading="lazy" decoding="async"></a><figcaption>Selected message</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-02.webp" alt="Selected message" loading="lazy" decoding="async"></a><figcaption>Selected message</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-03.webp" alt="Selected message" loading="lazy" decoding="async"></a><figcaption>Selected message</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-04.webp" alt="Delete" loading="lazy" decoding="async"></a><figcaption>Delete</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-05.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-05.webp" alt="Delete" loading="lazy" decoding="async"></a><figcaption>Delete</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-06.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-06.webp" alt="Selected conversation" loading="lazy" decoding="async"></a><figcaption>Selected conversation</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/messages-07.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/messages-07.webp" alt="Selected conversation" loading="lazy" decoding="async"></a><figcaption>Selected conversation</figcaption></figure>
+      </div></div></details>
+      <details class="gallery-group"><summary>Demo Mode · 4 screenshots</summary><div class="gallery-group-content"><div class="gallery">
+      <figure class="shot"><a href="assets/showcase/demo-01.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/demo-01.webp" alt="Demo chat" loading="lazy" decoding="async"></a><figcaption>Demo chat</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/demo-02.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/demo-02.webp" alt="About" loading="lazy" decoding="async"></a><figcaption>About</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/demo-03.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/demo-03.webp" alt="About" loading="lazy" decoding="async"></a><figcaption>About</figcaption></figure>
+      <figure class="shot"><a href="assets/showcase/demo-04.webp" target="_blank" rel="noopener noreferrer"><img src="assets/showcase/demo-04.webp" alt="Launcher" loading="lazy" decoding="async"></a><figcaption>Launcher</figcaption></figure>
+      </div></div></details>
       </div>
     </section>
 

@@ -1,0 +1,626 @@
+[
+  {
+    "group": "overview",
+    "source_section": "hero",
+    "alt": "P-SMS inbox with the shield badge",
+    "file": "assets/showcase/overview-01.webp",
+    "bytes": 56340,
+    "sha256": "5b6c30aea9ffff2ad417518b6455983a75e78ea7a2a440e5c1d7385a925b8741"
+  },
+  {
+    "group": "overview",
+    "source_section": "hero",
+    "alt": "P-SMS inbox with the NEW badge",
+    "file": "assets/showcase/overview-02.webp",
+    "bytes": 54570,
+    "sha256": "3aebd378b09b783957c974f5c7c47d0b8694bf5e0771ad125246268d150e28c4"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Shield badge",
+    "file": "assets/showcase/updates-01.webp",
+    "bytes": 52972,
+    "sha256": "44a4935b667af67346b450eea7ee0e3a61bbc490bf6e0b1203d21a96229459bf"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Shield badge, dark theme",
+    "file": "assets/showcase/updates-02.webp",
+    "bytes": 55384,
+    "sha256": "72d8fccbec6d53620278fd2fac9593d5c3d78b23b7de97a4f0c2938b2413b388"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "NEW badge",
+    "file": "assets/showcase/updates-03.webp",
+    "bytes": 54570,
+    "sha256": "3aebd378b09b783957c974f5c7c47d0b8694bf5e0771ad125246268d150e28c4"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "NEW opens the unread chat",
+    "file": "assets/showcase/updates-04.webp",
+    "bytes": 14322,
+    "sha256": "b702078bfdbcf6938ec5878e44454634c449ee31488da6b1499d987d730a2c34"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Shield opens the key screen",
+    "file": "assets/showcase/updates-05.webp",
+    "bytes": 13482,
+    "sha256": "6f242df07eecab603fb499edb359d89fd44fa7a86e1210f543b4d3202e113332"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Vibration switch: on",
+    "file": "assets/showcase/updates-06.webp",
+    "bytes": 19582,
+    "sha256": "3b612a47648a00e0089cde5a1d203be018135b15307542c3318a334eea5da6b6"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Vibration switch: off",
+    "file": "assets/showcase/updates-07.webp",
+    "bytes": 19480,
+    "sha256": "7a917e2f7027a9d13d55d69871ad1c642ea5a9c72810e7408fe987c1f66d5c13"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Scheduled message: Contacts",
+    "file": "assets/showcase/updates-08.webp",
+    "bytes": 16562,
+    "sha256": "c7d69134732e4e7cecd7c72aa1c892e3245d6b3910f7f34d885d4b554243ed3a"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Scheduled message: Messages",
+    "file": "assets/showcase/updates-09.webp",
+    "bytes": 45890,
+    "sha256": "24aa6e99a74ef355af795878bfc4dd7cb878d63f8badb58f93dd1ccdee80e92f"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Conversation picked",
+    "file": "assets/showcase/updates-10.webp",
+    "bytes": 13072,
+    "sha256": "1edfbb7ded4aa572772453eaefed4dba69292acf1e734c6e7d5aca128033a3e2"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "Encryption key screen",
+    "file": "assets/showcase/updates-11.webp",
+    "bytes": 22130,
+    "sha256": "722c95bd715af7f9b83065471e719e624a1843bfba4db5013962613940867425"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "How it works",
+    "file": "assets/showcase/updates-12.webp",
+    "bytes": 72354,
+    "sha256": "c567ecbb2cf038c27a687be46939d05b252c08d6a9cd002555a143c4e394d1f6"
+  },
+  {
+    "group": "updates",
+    "source_section": "changelog",
+    "alt": "QR scanner",
+    "file": "assets/showcase/updates-13.webp",
+    "bytes": 9872,
+    "sha256": "01dd727aa899f3a4558a567618b185f3a7cf85cc91dcafb179cf3837c62cdc93"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "P-SMS Acid",
+    "file": "assets/showcase/themes-01.webp",
+    "bytes": 57392,
+    "sha256": "9030c4d9c5dad015483db060debf56c12bbf97d132fccc48e01e141dc6ef3abd"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Midnight Navy",
+    "file": "assets/showcase/themes-02.webp",
+    "bytes": 58388,
+    "sha256": "406c2abb26fb552a5c501e737d0aba237068e5df6b330dc2415509fb25efdae9"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Neon Arcade",
+    "file": "assets/showcase/themes-03.webp",
+    "bytes": 59744,
+    "sha256": "49cc07c89124cb29a128ba0350fb8ad07d44381a0156d4a1c50da9842de50c0e"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Paper Terminal",
+    "file": "assets/showcase/themes-04.webp",
+    "bytes": 56012,
+    "sha256": "3bcfd05835fee37e56bc2528eba831a3b387968e6ded7579b2e121fd8a7960a4"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Vaporwave",
+    "file": "assets/showcase/themes-05.webp",
+    "bytes": 58466,
+    "sha256": "af43fd571664096f9370c4af2905b5ad232fb98fe293742f2a334dd36aba8196"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Sunset",
+    "file": "assets/showcase/themes-06.webp",
+    "bytes": 58288,
+    "sha256": "b90e87f2c8c608ca9e00add09fcb247bdb0e33deed16b68952f54d564cd981d0"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Forest",
+    "file": "assets/showcase/themes-07.webp",
+    "bytes": 57330,
+    "sha256": "479a53bfe5fa40b00cce82147aa20cfefd3affb8075bfd418564333b24b612e5"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Bubblegum",
+    "file": "assets/showcase/themes-08.webp",
+    "bytes": 56540,
+    "sha256": "d4f888ab9948df17e5893625c9281db3d9409bd739998e7d25425890dabc2063"
+  },
+  {
+    "group": "themes",
+    "source_section": "themes",
+    "alt": "Monochrome",
+    "file": "assets/showcase/themes-09.webp",
+    "bytes": 54638,
+    "sha256": "b4b305744bbacf86cca20bde3240179018d00e609e449ff606f9c7b7175ec4e5"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Inbox",
+    "file": "assets/showcase/app-01.webp",
+    "bytes": 57392,
+    "sha256": "9030c4d9c5dad015483db060debf56c12bbf97d132fccc48e01e141dc6ef3abd"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Chat",
+    "file": "assets/showcase/app-02.webp",
+    "bytes": 43844,
+    "sha256": "ffd9371ee2abb434db7f852f31e87e02a1d643a1cc7d3c2b70967d7b45d056ea"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Side menu",
+    "file": "assets/showcase/app-03.webp",
+    "bytes": 26484,
+    "sha256": "4e58abbbbb8a103ea2d391cf7e82bbfdf90adc5b4cfd80ccc2ec845a9c4fbc39"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Settings",
+    "file": "assets/showcase/app-04.webp",
+    "bytes": 38288,
+    "sha256": "de02a444d630f84f4c88e48aef1cebfb6b67f7bf5e82a97a836dd1a5f954e00f"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Inbox",
+    "file": "assets/showcase/app-05.webp",
+    "bytes": 56012,
+    "sha256": "3bcfd05835fee37e56bc2528eba831a3b387968e6ded7579b2e121fd8a7960a4"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Chat",
+    "file": "assets/showcase/app-06.webp",
+    "bytes": 43440,
+    "sha256": "567ff0e145309a95f8ddf99c75bef2b1c31b73ee73e00bd1dae7d88750fb165e"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Side menu",
+    "file": "assets/showcase/app-07.webp",
+    "bytes": 26048,
+    "sha256": "6eab9916e14b8dd2cb05ce198c05b60cc1d8da0456fcc95a0cfa37655986260c"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Settings",
+    "file": "assets/showcase/app-08.webp",
+    "bytes": 36912,
+    "sha256": "4c74460bec4fc1837c8f5e7241f3d08f7f713e5ff6f625ca9634a87f4a2c48bc"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Chat",
+    "file": "assets/showcase/app-09.webp",
+    "bytes": 43612,
+    "sha256": "714ff2b1e03b958d5d45660d0182bf6655f9ee8b3dfbb79845eeda0336778a94"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Chat",
+    "file": "assets/showcase/app-10.webp",
+    "bytes": 44282,
+    "sha256": "fddb82d053beed6f7eec1fad9fe1082fb587fcdca36f38caed7b738c39e4e9a2"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Theme picker",
+    "file": "assets/showcase/app-11.webp",
+    "bytes": 28220,
+    "sha256": "9e92b34199e1071ebf5fd28fb15e17bebc1613a075bfc801bc8dce80e69d8eae"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Theme picker",
+    "file": "assets/showcase/app-12.webp",
+    "bytes": 26548,
+    "sha256": "0aea31d5528a8a2ed329e186b4c05c75a539b70ace486bf59e99de9070679271"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Settings",
+    "file": "assets/showcase/app-13.webp",
+    "bytes": 36686,
+    "sha256": "cea9294432764eae2f13199c6397ae5eab1bb3ab674753cd9f191cc516e564f1"
+  },
+  {
+    "group": "app",
+    "source_section": "main",
+    "alt": "Settings",
+    "file": "assets/showcase/app-14.webp",
+    "bytes": 37798,
+    "sha256": "6171bfb1af5d99221c44333e213414ce1ed60a4955c4e39ddca854dd2a1af09d"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Advanced filters",
+    "file": "assets/showcase/filters-01.webp",
+    "bytes": 39732,
+    "sha256": "41f4959ac53f67f00317078e973a734ff62389156cce85dbf503d79cce7a1669"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Advanced filters",
+    "file": "assets/showcase/filters-02.webp",
+    "bytes": 37450,
+    "sha256": "2986abe8de7320b25607d351102e204495de7179754a00c5b4fa66f0466dace0"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Advanced filters",
+    "file": "assets/showcase/filters-03.webp",
+    "bytes": 41296,
+    "sha256": "01fe13a0a6b20b4d04df92d85e6ebbe27b69af88692e4b76e657cf1d023223b5"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Deliveries only",
+    "file": "assets/showcase/filters-04.webp",
+    "bytes": 49790,
+    "sha256": "704d6851cce750a58ecf46e29121306729867f4aec271247d487bca71915e1ff"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Archived",
+    "file": "assets/showcase/filters-05.webp",
+    "bytes": 46406,
+    "sha256": "fe4a5dac45989e271f4669ea75984f8405028a8f90c9542d6e5012198c578f53"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Locked",
+    "file": "assets/showcase/filters-06.webp",
+    "bytes": 35630,
+    "sha256": "f5cabe62d8af5a94feb9eb04163bea46fd72ef9d652cc0a528797a048f0d12f8"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Blocked",
+    "file": "assets/showcase/filters-07.webp",
+    "bytes": 23294,
+    "sha256": "10fa3a1408b60f14733d8f2263ad43e8fc0d4eb1ac90a195bf1f75cfe83b982a"
+  },
+  {
+    "group": "filters",
+    "source_section": "filters",
+    "alt": "Scheduled",
+    "file": "assets/showcase/filters-08.webp",
+    "bytes": 23340,
+    "sha256": "5d788321ab34b04af641cedffd34e35f9f8266191fc7678964a120a5a5a74c40"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Try it here",
+    "file": "assets/showcase/links-01.webp",
+    "bytes": 50646,
+    "sha256": "b26a4e6b19c7c78d3ca3cf8c32036e2677b949d3dcd3a4af92efa561f0a8b4c3"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Try it and text yourself",
+    "file": "assets/showcase/links-02.webp",
+    "bytes": 48936,
+    "sha256": "b3d319c25bae5fb8a8b38707c8fc0a49aa932061b4712839d76065b3e0a6ea2d"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Link trackers",
+    "file": "assets/showcase/links-03.webp",
+    "bytes": 54868,
+    "sha256": "2b8afb2b3095a1c2641306f53f74726797cacfb262039dac833d496ecb7651f4"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Link trackers",
+    "file": "assets/showcase/links-04.webp",
+    "bytes": 51042,
+    "sha256": "b07701c7df9a3c213905a12ec11fdaea0ccb0f7bf0554109dc005e441aa8eb5a"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Clean links in the chat",
+    "file": "assets/showcase/links-05.webp",
+    "bytes": 46272,
+    "sha256": "2e06c7b9f22eeaa2eebbef7f62acf5ae8477dcc99a89090d51c73f3e9969fc81"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "Clean links in the chat",
+    "file": "assets/showcase/links-06.webp",
+    "bytes": 47636,
+    "sha256": "61b02276651af6f074c3a1ddaee6459c45e0e9c315166a36616091db0cd3d228"
+  },
+  {
+    "group": "links",
+    "source_section": "links",
+    "alt": "The clean link opens",
+    "file": "assets/showcase/links-07.webp",
+    "bytes": 55534,
+    "sha256": "4d70021128f0d26dee212531fdd35116ea5dcfc9d4686e2d79f39232996f9984"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "1. Caught texts",
+    "file": "assets/showcase/spam-01.webp",
+    "bytes": 32252,
+    "sha256": "7e22b3ecc614e674dc68affc926bc9b71fb855d808d9ddb7320573622bcf95f8"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "2. Select all",
+    "file": "assets/showcase/spam-02.webp",
+    "bytes": 31302,
+    "sha256": "74c7c4612096891937c0f13f76e377d3179d9f32f7a9f97216275f3842cfd011"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "3. Purge",
+    "file": "assets/showcase/spam-03.webp",
+    "bytes": 25660,
+    "sha256": "f14ee29120072b90efb3b34cfe2484adf6352bd9c8018cf17dd13936bf5611ac"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "4. All clear",
+    "file": "assets/showcase/spam-04.webp",
+    "bytes": 26278,
+    "sha256": "ac030d08889141c1f8970cdb8f43ad8eaea3a48b6931e0c3c8cf983d1ada6c19"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Spam manager",
+    "file": "assets/showcase/spam-05.webp",
+    "bytes": 36096,
+    "sha256": "188dfef72e9d747c2b4eb0d311b994cdc3602a3a1a8e2b0e7b704941c89201f0"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Spam manager",
+    "file": "assets/showcase/spam-06.webp",
+    "bytes": 37006,
+    "sha256": "6afb35062d25e8bf05c29b1ab934f28e7fb981a6a784e0b08508b9fc7e45445b"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Spam manager",
+    "file": "assets/showcase/spam-07.webp",
+    "bytes": 36654,
+    "sha256": "ff2e832ec9d3172902a8c842147eda1d01760077491412fdeae860e342218c32"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Spam manager",
+    "file": "assets/showcase/spam-08.webp",
+    "bytes": 38426,
+    "sha256": "275e93002f4c2198dd4fdd1092f50e259ce21813329c3034b19b7f63ba0b3153"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Blocked messages",
+    "file": "assets/showcase/spam-09.webp",
+    "bytes": 22604,
+    "sha256": "50406daf4748bd523a6153605f8fb0f5d3484f0572cf915dc294c5bef1240273"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Bulk select",
+    "file": "assets/showcase/spam-10.webp",
+    "bytes": 15914,
+    "sha256": "675c1504910b0fd380d7676a62f6ea79ca51e3a5276cf64db87f3ac6654a0d8b"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Bulk select",
+    "file": "assets/showcase/spam-11.webp",
+    "bytes": 19692,
+    "sha256": "d039c3053fe1eefde21ee5acda87cdbf4a20e349a795465dec3d59173c0876cf"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Blocked numbers",
+    "file": "assets/showcase/spam-12.webp",
+    "bytes": 15808,
+    "sha256": "6b183229032f977bba2e0f35c5a5126eae8af613270aa105dd3eee817abdcf8a"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Save and restore",
+    "file": "assets/showcase/spam-13.webp",
+    "bytes": 21812,
+    "sha256": "ec6736c2e9bf1deaca3ab1aaacf59e7001b1fbf6884d7fb8bb847b5634dbaed7"
+  },
+  {
+    "group": "spam",
+    "source_section": "spam",
+    "alt": "Save and restore",
+    "file": "assets/showcase/spam-14.webp",
+    "bytes": 22566,
+    "sha256": "ed75458e95fe8d08af2b33672a44de0b5a189656147aacf9bfcafc463e45fec8"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Selected message",
+    "file": "assets/showcase/messages-01.webp",
+    "bytes": 16288,
+    "sha256": "66a8999ddcf47b2a55ed23938a13b75b6903436876c66a63608684194aa1a2ac"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Selected message",
+    "file": "assets/showcase/messages-02.webp",
+    "bytes": 13472,
+    "sha256": "ef79f11ba42aaa87a627a3ad5087f9a2d30a82f1e564aef7100f4ec587121739"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Selected message",
+    "file": "assets/showcase/messages-03.webp",
+    "bytes": 13060,
+    "sha256": "62972c5deebf13e260a60727d59834c733e15f082e504509318f8b9cde275678"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Delete",
+    "file": "assets/showcase/messages-04.webp",
+    "bytes": 19202,
+    "sha256": "9b0ccc8f0dd95d342e3836e580caee575a247a281df4ffda512c4e4f419d83b6"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Delete",
+    "file": "assets/showcase/messages-05.webp",
+    "bytes": 18004,
+    "sha256": "d2d5494c6c8137c353a9a8636a153c17c5e7b33ef799ddca26b936822e2438f2"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Selected conversation",
+    "file": "assets/showcase/messages-06.webp",
+    "bytes": 57996,
+    "sha256": "5505252af8437c1e01dd540c8778f9d159543ec147ed20c650cb101d8aae0c82"
+  },
+  {
+    "group": "messages",
+    "source_section": "delete",
+    "alt": "Selected conversation",
+    "file": "assets/showcase/messages-07.webp",
+    "bytes": 60360,
+    "sha256": "b4a687fa7e34495adb478aff185311b6d1516624199d8ec485fff14f270dc1db"
+  },
+  {
+    "group": "demo",
+    "source_section": "demo",
+    "alt": "Demo chat",
+    "file": "assets/showcase/demo-01.webp",
+    "bytes": 43998,
+    "sha256": "806111e24db67bf758aeba6c3cece7fa33eaefaed00a8e241e4ef33730c4eaf1"
+  },
+  {
+    "group": "demo",
+    "source_section": "demo",
+    "alt": "About",
+    "file": "assets/showcase/demo-02.webp",
+    "bytes": 21772,
+    "sha256": "8083cbc4f0ad1ca746f557ddb5581654a1facf77a487a7acc043743edd074d9b"
+  },
+  {
+    "group": "demo",
+    "source_section": "demo",
+    "alt": "About",
+    "file": "assets/showcase/demo-03.webp",
+    "bytes": 22422,
+    "sha256": "b7ecb1ba194edb49b3425f925d896759fdb3a4103845539ac6e14557d2735813"
+  },
+  {
+    "group": "demo",
+    "source_section": "demo",
+    "alt": "Launcher",
+    "file": "assets/showcase/demo-04.webp",
+    "bytes": 15364,
+    "sha256": "23422ed47afccdf4e916182c09ceb4531223f0769e4ec4c35c1aa9557a2b8b17"
+  }
+]

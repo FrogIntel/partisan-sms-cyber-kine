@@ -13,11 +13,13 @@
 
 ## Screenshots
 
-Screenshots use invented demo conversations. The About screens are from an earlier build.
+These 78 screenshots were extracted from the supplied showcase HTML and grouped by feature on the Pages site. Conversation names and messages are invented demo content; some captures may differ from the current revision.
 
-| Messages | Light theme · earlier build | Dark theme · earlier build | Launcher |
+| Inbox | Chat | Key exchange | Theme packs |
 |---|---|---|---|
-| ![Demo message conversation](github-page/assets/existing-01.webp) | ![About screen in light theme](github-page/assets/existing-02.webp) | ![About screen in dark theme](github-page/assets/existing-03.webp) | ![P-SMS in Android launcher](github-page/assets/existing-04.webp) |
+| ![Cyber-Zine inbox](github-page/docs/assets/showcase/app-01.webp) | ![Chat screen](github-page/docs/assets/showcase/app-02.webp) | ![Encryption key screen](github-page/docs/assets/showcase/updates-11.webp) | ![Neon Arcade theme](github-page/docs/assets/showcase/themes-03.webp) |
+| Inbox filters | Link cleanup | Spam manager | Demo Mode |
+| ![Inbox filters](github-page/docs/assets/showcase/filters-06.webp) | ![Link cleanup](github-page/docs/assets/showcase/links-05.webp) | ![Spam manager](github-page/docs/assets/showcase/spam-05.webp) | ![Demo conversation](github-page/docs/assets/showcase/demo-01.webp) |
 
 ## Features
 
