@@ -2,7 +2,7 @@
 
 # P-SMS Cyber-Zine Pop
 
-**Private texts. Loud design.** An Android SMS app with encrypted messaging and a punk-zine look, made by [Frog Intel](https://github.com/frogintel).
+**Private texts. Loud design.** The Frog Intel-maintained Cyber-Zine edition of an Android SMS app with encrypted messaging.
 
 Version 4.1.0_CyberKine · build 4115 (revision 4)
 
@@ -10,7 +10,7 @@ Version 4.1.0_CyberKine · build 4115 (revision 4)
 
 [Open the interactive P-SMS showcase](https://psms400.155172662727.workers.dev/).
 
-[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
+[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 [![Total downloads](https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 
 ## Screenshots
@@ -62,15 +62,9 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 APKs are written to `presentation/build/outputs/apk/noAnalytics/`. The release APK must be signed before it can be installed.
 
-## Credits
+## Maintainer and contact
 
-- Cyber Kine: Frog Intel — [github.com/frogintel](https://github.com/frogintel)
-- P-SMS: Cpartisans — [github.com/wrwrabbit/Partisan-SMS](https://github.com/wrwrabbit/Partisan-SMS)
-- QKSMS: Moez Bhatti — [github.com/moezbhatti/qksms](https://github.com/moezbhatti/qksms)
-
-Frog Intel: no contact
-
-P-SMS contact: [t.me/cpartisans](https://t.me/cpartisans)
+Maintained by Frog Intel: [t.me/frogintel](https://t.me/frogintel).
 
 ## License
 

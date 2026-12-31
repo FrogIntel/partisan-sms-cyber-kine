@@ -1,13 +1,13 @@
-# Partisan-SMS - Encrypted SMS messages
+# Partisan SMS Cyber-Zine
 
-[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
+[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 [![Total downloads](https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 
-Partisan-SMS is based on the open-source SMS app [QKSMS](https://github.com/moezbhatti/qksms). P-SMS encrypts SMS messages to allow for peaceful protesters to communicate without authoritarian regimes being able to spy on them.
+Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. P-SMS encrypts SMS messages to allow people to communicate privately.
 
 ## Download
 
-You can download the latest version of the application from the [releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases) in this repository. You can also find it in our [telegram channel](https://t.me/cpartisans_security).
+You can download the latest version of the application from the [releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases) in this repository. Contact Frog Intel at [t.me/frogintel](https://t.me/frogintel).
 
 ## Reporting bugs
 
@@ -20,7 +20,7 @@ When reporting a bug, please make sure to provide the following information:
 
 ## Contact
 
-Partisan-SMS is developed and maintained by [Cyber Partisans](https://t.me/cpartisans_security). If you have questions about the application, you can ask them in our [bot](https://t.me/partisan_telegram_bot).
+This Cyber-Zine edition is maintained by Frog Intel. Contact: [t.me/frogintel](https://t.me/frogintel).
 
 ## License
 
