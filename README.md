@@ -3,8 +3,8 @@
 ![P-SMS Cyber-Zine Pop Edition by Frog Intel](github-page/assets/banner.png)
 
 <p align="center">
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&amp;label=release&amp;style=for-the-badge"></a>
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases=true&amp;label=downloads&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&amp;label=release&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases&amp;label=downloads&amp;style=for-the-badge"></a>
   <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk"><img alt="Download ARM APK" src="https://img.shields.io/badge/download-ARM%20APK-39a86b?style=for-the-badge"></a>
 </p>
 
