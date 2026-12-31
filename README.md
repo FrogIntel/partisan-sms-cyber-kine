@@ -3,9 +3,9 @@
 ![P-SMS Cyber-Zine Pop Edition by Frog Intel](github-page/assets/banner.png)
 
 <p align="center">
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4"><strong>Release &amp; live download count</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk"><strong>Download ARM APK</strong></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&amp;label=release&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases=true&amp;label=downloads&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk"><img alt="Download ARM APK" src="https://img.shields.io/badge/download-ARM%20APK-39a86b?style=for-the-badge"></a>
 </p>
 
 **Private texts. Loud design.** Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. It handles regular SMS/MMS and offers optional shared-key encryption, privacy controls, and a cut-paper Cyber-Zine look.

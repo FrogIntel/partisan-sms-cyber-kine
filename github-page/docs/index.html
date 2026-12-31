@@ -127,6 +127,8 @@
     }
     .button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
     .button.secondary { background: var(--card); }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 9px; margin: 0 0 10px; }
+    .badges img { height: 28px; }
     .release-note { margin: 0 auto; text-align: center; }
     .fineprint { max-width: 800px; color: var(--muted); font-size: 13px; }
 
@@ -321,6 +323,17 @@
             <a class="button secondary" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4">Release &amp; download count</a>
             <a class="button" href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk">Download ARM APK</a>
             <a class="button secondary" href="https://t.me/frogintel" target="_blank" rel="noopener noreferrer">Frog Intel on Telegram</a>
+          </div>
+          <div class="badges" aria-label="Release and download counters">
+            <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4" aria-label="View latest release">
+              <img src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases=true&amp;label=release&amp;style=for-the-badge" alt="Latest release">
+            </a>
+            <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases" aria-label="View total downloads">
+              <img src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases=true&amp;label=downloads&amp;style=for-the-badge" alt="Total downloads">
+            </a>
+            <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk" aria-label="Download ARM APK">
+              <img src="https://img.shields.io/badge/download-ARM%20APK-39a86b?style=for-the-badge" alt="Download ARM APK">
+            </a>
           </div>
           <p class="fineprint release-note">GitHub displays live download counts beside the release asset.</p>
           <p class="fineprint">Version 4.1.0_CyberKine · build 4115 · revision 4. The supplied APK is a pre-release signed with the Android Debug certificate; updates require the same signing key.</p>
