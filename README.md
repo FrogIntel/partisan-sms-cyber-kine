@@ -1,16 +1,13 @@
 # Partisan-SMS - Encrypted SMS messages
 
-[![Bitcoin donation](https://img.shields.io/badge/donate-bitcoin-fe9515.svg)](https://telegra.ph/CP-02-17)
-[![Ethereum donation](https://img.shields.io/badge/donate-ethereum-536bc3.svg)](https://telegra.ph/CP-02-17)
-[![USDT donation](https://img.shields.io/badge/donate-USDT-26A17B.svg)](https://telegra.ph/CP-02-17)
-[![Monero donation](https://img.shields.io/badge/donate-monero-f26822.svg)](https://telegra.ph/CP-02-17)
-[![Litecoin donation](https://img.shields.io/badge/donate-Litecoin-345d9d.svg)](https://telegra.ph/CP-02-17)
+[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
+[![Total downloads](https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
 
 Partisan-SMS is based on the open-source SMS app [QKSMS](https://github.com/moezbhatti/qksms). P-SMS encrypts SMS messages to allow for peaceful protesters to communicate without authoritarian regimes being able to spy on them.
 
 ## Download
 
-You can download the latest version of the application from the [releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/latest) in this repository. You can also find it in our [telegram channel](https://t.me/cpartisans_security).
+You can download the latest version of the application from the [releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases) in this repository. You can also find it in our [telegram channel](https://t.me/cpartisans_security).
 
 ## Reporting bugs
 

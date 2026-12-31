@@ -6,6 +6,13 @@
 
 Version 4.1.0_CyberKine · build 4115 (revision 4)
 
+## Interactive showcase
+
+[Open the interactive P-SMS showcase](https://psms400.155172662727.workers.dev/).
+
+[![Latest release](https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&label=release)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
+[![Total downloads](https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?label=downloads)](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases)
+
 ## Screenshots
 
 Existing showcase screenshots from an earlier build, using invented demo data.
@@ -32,7 +39,7 @@ Existing showcase screenshots from an earlier build, using invented demo data.
 
 ## Install
 
-1. Download the [ARM release APK](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/latest/download/partisan-sms-cyberzine-arm-release.apk). It supports arm64-v8a and armeabi-v7a phones running Android 5.0 or later.
+1. Download the [ARM release APK](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk). It supports arm64-v8a and armeabi-v7a phones running Android 5.0 or later.
 2. Open the APK on your phone and allow your browser or file manager to install apps if Android asks.
 3. Install it over an earlier Cyber-Zine build signed with the same certificate, then open P-SMS and make it your default SMS app.
 
