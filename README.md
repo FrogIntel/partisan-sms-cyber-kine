@@ -25,8 +25,9 @@ These 78 screenshots were extracted from the supplied showcase HTML and grouped 
 
 - **Encrypted SMS:** exchange encryption keys by QR code and send encrypted text messages.
 - **Nine theme packs:** light and dark Cyber-Zine palettes with bold type and cut-paper styling.
-- **Demo Mode:** display invented conversations in the app and widget.
-- **Messaging tools:** schedule SMS/MMS, keep drafts, filter conversations, and manage spam and blocked senders.
+- **Demo Mode:** display invented conversations while hiding real chats from notifications, quick replies, shortcuts, sharing, and the recent-apps preview.
+- **Messaging tools:** schedule SMS/MMS by holding Send, keep drafts, filter conversations, and manage spam and blocked senders.
+- **MMS downloads:** choose Always, Wi-Fi only, or Never, with a manual download option.
 - **Link cleanup:** remove common tracking parameters without breaking the link.
 - **Ad-free build:** the distributed APK uses the `noAnalytics` build variant and has no ads.
 - **Per-chat controls:** adjust notifications, message previews, and other conversation settings.
@@ -43,6 +44,8 @@ These 78 screenshots were extracted from the supplied showcase HTML and grouped 
 4. To use encrypted messaging, create a global key or a key for one conversation, share its QR code in person or over another secure channel, and scan the other person's key. Never send a key over ordinary SMS. Both people need P-SMS or a compatible app using the same encryption format.
 
 Only someone with the matching key can read an encrypted message; anyone else sees scrambled text. Keep a safe copy of your keys: backups do not include them.
+
+**Reset-phrase caution:** the supplied product notes say a matching reset-phrase SMS can remove keys regardless of sender. Treat reset phrases as sensitive and verify this behavior before using the feature.
 
 ## Current build highlights
 
@@ -65,7 +68,7 @@ The debug APK is written to `presentation/build/outputs/apk/noAnalytics/debug/`.
 
 ## GitHub Pages
 
-The Pages site is in `github-page/docs/`. To publish it, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, and run the **Deploy GitHub Pages** workflow. Once enabled, the workflow publishes the embedded showcase, banner, screenshots, and setup guide.
+The website files are ready in `github-page/docs/`, but GitHub Pages is not enabled yet, so the public website is not live. To publish it, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, then run **Actions → Deploy GitHub Pages → Run workflow**. GitHub will publish the site, including the showcase, screenshots, and setup guide.
 
 ## Contact and support
 
