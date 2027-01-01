@@ -3,9 +3,9 @@
 ![P-SMS Cyber-Zine Pop Edition by Frog Intel](github-page/assets/banner.png)
 
 <p align="center">
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&amp;label=release&amp;style=for-the-badge"></a>
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases&amp;label=downloads&amp;style=for-the-badge"></a>
-  <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk"><img alt="Download ARM APK" src="https://img.shields.io/badge/download-ARM%20APK-39a86b?style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-zine/releases/tag/v4.1.0_Cyber-Zine-4115-r4"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-zine?include_prereleases&amp;label=release&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-zine/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-zine/total?include_prereleases&amp;label=downloads&amp;style=for-the-badge"></a>
+  <a href="https://github.com/FrogIntel/partisan-sms-cyber-zine/releases/download/v4.1.0_Cyber-Zine-4115-r4/partisan-sms-cyberzine-arm-release.apk"><img alt="Download ARM APK" src="https://img.shields.io/badge/download-ARM%20APK-39a86b?style=for-the-badge"></a>
 </p>
 
 **Private texts. Loud design.** Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. It handles regular SMS/MMS and offers optional shared-key encryption, privacy controls, and a cut-paper Cyber-Zine look.
@@ -15,7 +15,7 @@
 <p align="center">
 👉 [Open the live P-SMS showcase] 👈
   https://psms400.155172662727.workers.dev/.
-  https://frogintel.github.io/partisan-sms-cyber-kine/.</p>
+  https://frogintel.github.io/partisan-sms-cyber-zine/.</p>
 
 GitHub repository pages cannot embed an external iframe in this README; the actual site under `github-page/docs/` has the embedded preview.
 
@@ -46,7 +46,7 @@ These 78 screenshots were extracted from the supplied showcase HTML and grouped 
 
 ## Install and set up
 
-1. Download the [ARM APK from Releases](https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/download/v4.1.0_CyberKine-4115-r4/partisan-sms-cyberzine-arm-release.apk). It supports arm64-v8a and armeabi-v7a devices running Android 5.0 or later.
+1. Download the [ARM APK from Releases](https://github.com/FrogIntel/partisan-sms-cyber-zine/releases/download/v4.1.0_Cyber-Zine-4115-r4/partisan-sms-cyberzine-arm-release.apk). It supports arm64-v8a and armeabi-v7a devices running Android 5.0 or later.
 2. Open the APK and allow your browser or file manager to install apps if Android asks.
 3. Open P-SMS, grant the requested SMS and contacts permissions, then set it as the default SMS app.
 4. To use encrypted messaging, create a global key or a key for one conversation, share its QR code in person or over another secure channel, and scan the other person's key. Never send a key over ordinary SMS. Both people need P-SMS or a compatible app using the same encryption format.
@@ -66,8 +66,8 @@ SMS/MMS uses your carrier and requires cellular service; carrier rates may apply
 Requires JDK 11, Android SDK platform 29, and Android build tools:
 
 ```sh
-git clone https://github.com/FrogIntel/partisan-sms-cyber-kine.git
-cd partisan-sms-cyber-kine
+git clone https://github.com/FrogIntel/partisan-sms-cyber-zine.git
+cd partisan-sms-cyber-zine
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 ./gradlew :presentation:assembleNoAnalyticsDebug
 ```
