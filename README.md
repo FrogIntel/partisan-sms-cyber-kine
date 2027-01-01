@@ -12,7 +12,11 @@
 
 ## Interactive showcase
 
-[Open the live P-SMS showcase](https://psms400.155172662727.workers.dev/). GitHub repository pages cannot embed an external iframe in this README; the actual site under `github-page/docs/` has the embedded preview.
+<p align="center">
+👉 [Open the live P-SMS showcase] 👈
+  https://psms400.155172662727.workers.dev/.</p>
+
+GitHub repository pages cannot embed an external iframe in this README; the actual site under `github-page/docs/` has the embedded preview.
 
 ## Screenshots
 
