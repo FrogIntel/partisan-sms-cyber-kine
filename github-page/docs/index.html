@@ -129,6 +129,9 @@
     .button.secondary { background: var(--card); }
     .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 9px; margin: 0 0 10px; }
     .badges img { height: 28px; }
+    .release-badge { display: inline-flex; height: 28px; overflow: hidden; border: 1px solid var(--ink); border-radius: 3px; font-size: 11px; font-weight: 900; line-height: 26px; letter-spacing: .04em; text-transform: uppercase; }
+    .release-badge span { padding: 0 8px; background: var(--ink); color: var(--card); }
+    .release-badge strong { padding: 0 8px; background: var(--lime); color: var(--ink); }
     .release-note { margin: 0 auto; text-align: center; }
     .fineprint { max-width: 800px; color: var(--muted); font-size: 13px; }
 
@@ -326,7 +329,7 @@
           </div>
           <div class="badges" aria-label="Release, download, and page view counters">
             <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases/tag/v4.1.0_CyberKine-4115-r4" aria-label="View latest release">
-              <img src="https://img.shields.io/github/v/release/FrogIntel/partisan-sms-cyber-kine?include_prereleases&amp;label=release&amp;style=for-the-badge" alt="Latest release">
+              <span class="release-badge"><span>Release</span><strong>v4.1.0 · 4115 r4</strong></span>
             </a>
             <a href="https://github.com/FrogIntel/partisan-sms-cyber-kine/releases" aria-label="View total downloads">
               <img src="https://img.shields.io/github/downloads/FrogIntel/partisan-sms-cyber-kine/total?include_prereleases&amp;label=downloads&amp;style=for-the-badge" alt="Total downloads">
