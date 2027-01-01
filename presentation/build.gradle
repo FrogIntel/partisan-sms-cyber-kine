@@ -32,7 +32,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 29
         versionCode 4115
-        versionName "4.1.0_CyberKine"
+        versionName "4.1.0_Cyber-Zine"
         setProperty("archivesBaseName", "P-SMS-v${versionName}")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
