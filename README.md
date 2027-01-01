@@ -13,8 +13,9 @@
 ## Interactive showcase
 
 <p align="center">
-👉 [Open the live P-SMS showcase] 👈
-  https://psms400.155172662727.workers.dev/ .</p>
+👉 Open the live P-SMS showcase 👈
+  https://psms400.155172662727.workers.dev/ 
+  https://frogintel.github.io/partisan-sms-cyber-zine/ </p>
 
 GitHub repository pages cannot embed an external iframe in this README; the actual site under `github-page/docs/` has the embedded preview.
 
