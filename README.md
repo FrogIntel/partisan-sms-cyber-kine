@@ -10,6 +10,8 @@
 
 **Private texts. Loud design.** Partisan SMS Cyber-Zine is the Frog Intel-maintained edition of Partisan-SMS, based on the open-source SMS app QKSMS. It handles regular SMS/MMS and offers optional shared-key encryption, privacy controls, and a cut-paper Cyber-Zine look.
 
+**Note** Currently aware of the Cyber Kine typo in app, this will all be fixed back to Cyber Zine in a weeks time
+
 ## Interactive showcase
 
 <p align="center">
