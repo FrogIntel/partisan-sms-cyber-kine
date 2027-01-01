@@ -417,12 +417,12 @@
     <string name="theme_hex">HEX</string>
     <string name="theme_apply">Apply</string>
 
-    <string name="about_developer" translatable="false">"Cyber Kine: Frog Intel (Cyber-Zine Pop edition)\nP-SMS: Cpartisans\nQKSMS: Moez Bhatti"</string>
-    <string name="about_source" translatable="false">"Cyber Kine: github.com/frogintel\nP-SMS: https://github.com/wrwrabbit/Partisan-SMS\nQKSMS: https://github.com/moezbhatti/qksms"</string>
+    <string name="about_developer" translatable="false">"Cyber-Zine: Frog Intel (Cyber-Zine Pop edition)\nP-SMS: Cpartisans\nQKSMS: Moez Bhatti"</string>
+    <string name="about_source" translatable="false">"Cyber-Zine: github.com/frogintel\nP-SMS: https://github.com/wrwrabbit/Partisan-SMS\nQKSMS: https://github.com/moezbhatti/qksms"</string>
     <string name="about_changelog" translatable="false">All changes in every build</string>
     <string name="about_contact" translatable="false">"Frog Intel: no contact\nP-SMS: https://t.me/cpartisans"</string>
     <string name="about_license" translatable="false">GNU General Public License v3.0</string>
-    <string name="about_copyright" translatable="false">© 2014–2026 · P-SMS 4.1.0_CyberKine, GPL v3.0</string>
+    <string name="about_copyright" translatable="false">© 2014–2026 · P-SMS 4.1.0_Cyber-Zine, GPL v3.0</string>
 
     <string name="changelog_title" translatable="false">New in P-SMS</string>
     <string name="changelog_version" translatable="false">Version %s</string>
