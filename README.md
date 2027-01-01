@@ -20,7 +20,7 @@ GitHub repository pages cannot embed an external iframe in this README; the actu
 
 ## Screenshots
 
-These 78 screenshots were extracted from the supplied showcase HTML and grouped by feature on the Pages site. Conversation names and messages are invented demo content; some captures may differ from the current revision.
+These screenshots were extracted from the supplied showcase HTML and grouped by feature on the Pages site. Conversation names and messages are invented demo content; some captures may differ from the current revision.
 
 | Inbox | Chat | Key exchange | Theme packs |
 |---|---|---|---|
