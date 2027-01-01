@@ -1,4 +1,3 @@
-# P-SMS Handover
 
 Everything a person or agent needs to take over this project, in one place.
 
@@ -8,7 +7,7 @@ Everything a person or agent needs to take over this project, in one place.
 It has been rebranded to `org.cpartisans.psms` and adds end-to-end encryption
 (`by.cyberpartisan.psms.PSmsEncryptor`).
 
-- **Version:** 4.1.0_CyberKine (versionCode 4115, revision 3)
+- **Version:** 4.1.0_Cyber-Zine (versionCode 4115, revision 3)
 - **SDK:** minSdk 21, targetSdk 29, compileSdk 29
 - **Package:** `org.cpartisans.psms` (noAnalytics flavour)
 - **Current commit:** the build 4115 (revision 3) commit at the end of the git history. The latest round is at the end of this document.
@@ -45,7 +44,7 @@ Messages, conversations, parts and recipients are Realm objects.
 ./scripts/build-debug.sh :presentation:assembleNoAnalyticsRelease
 ```
 
-- Debug APK output: `presentation/build/outputs/apk/noAnalytics/debug/P-SMS-v4.1.0_CyberKine-noAnalytics-debug.apk`
+- Debug APK output: `presentation/build/outputs/apk/noAnalytics/debug/P-SMS-v4.1.0_Cyber-Zine-noAnalytics-debug.apk`
 - 80 unit tests pass (28 data, 52 presentation).
 - The latest round was also checked on an Android 11 x86_64 emulator with invented data. MMS and dual SIM still need a real phone.
 
@@ -134,9 +133,9 @@ Deliverables: `partisan-sms-cyberzine-arm-debug.apk` (arm64-v8a + armeabi-v7a, z
 - **White text on cream in drawer and Settings/Blocking rows:** the ink-flip pass in `QkThemedActivity.applyPackSurfaces()` stopped at the rows' ripple/selector background (selectableItemBackground). It now looks through `RippleDrawable` and `StateListDrawable`.
 - Tests: 55/55.
 
-## 10. 4.1.0_CyberKine — commit `0dea217`
+## 10. 4.1.0_Cyber-Zine — commit `0dea217`
 
-versionCode 4100, versionName 4.1.0_CyberKine.
+versionCode 4100, versionName 4.1.0_Cyber-Zine.
 
 - **Icon:** the transparent icon is used for the legacy launcher icon (kept transparent), the adaptive foreground (mipmap-xxxhdpi, inside the safe zone) and a black adaptive background. In-app uses of the launcher icon pick it up automatically.
 - **1 Light themes:** new light 9-patches (`cz_9_box_black_white_light`, `cz_9_card_selected_light`) and `cz_card_selector_light`, selected through the theme attrs `czCardBox`/`czCardSelector`. Conversation cards, contact rows, compose/search boxes and drawer boxes use them. Incoming bubbles too. Root cause of black cards: `values-night/themes.xml` forced light packs onto the dark base whenever the system was in night mode. Light packs now stay light at night.
@@ -145,7 +144,7 @@ versionCode 4100, versionName 4.1.0_CyberKine.
 - **4 Deletion:** if the stored contentId matches no provider row (0 or stale), the row is looked up by thread+body (SMS) or thread+date (MMS), deleted by its real id, and the contentId is repaired. If no provider row exists at all, the local copy is removed. Failure is reported only when a row still exists and could not be deleted.
 - **5 Advanced filters:** an ADVANCED ▾ button reveals DELIVERIES, PINCODES, ADVERTS and SPAM chips. DEFAULT stays the default. Rules are in `common/util/TopicRules.kt`.
 - **6 Link trackers:** Settings › "Strip link trackers: examples & test" shows 4 before/after samples. Test sends them by SMS to the device's own number (line1Number), or says the number is unavailable. Nothing is sent to anyone else.
-- **7 About:** version shows "P-SMS 4.1.0_CyberKine (build 4100)"; developer/copyright text updated for Cyber-Zine.
+- **7 About:** version shows "P-SMS 4.1.0_Cyber-Zine (build 4100)"; developer/copyright text updated for Cyber-Zine.
 - **8 Mobile only:** matches mobile labels case-insensitively, including common variants and "Work Mobile", instead of the exact localized "Mobile".
 - **9 Blocking:** the Blocked messages menu gains Select all, Delete all blocked, Block all senders (selected or all), and Export/import blocked list (JSON via the system file picker).
 - **10 Spam:** Settings › "Spam filter & spam manager" lists conversations by local rules, with Spam/Deliveries/Pincodes/Adverts/All views, rule toggles, select all, Block selected (adds to blocked conversations and the blocked numbers list), Not spam (remembered, never flagged again) and Purge selected.
@@ -154,7 +153,7 @@ versionCode 4100, versionName 4.1.0_CyberKine.
 
 ## 11. Phone-test fixes, links, final bug pass — commits `9ff13e0` and `360f3f8`
 
-versionName stays 4.1.0_CyberKine. versionCode goes 4101 → 4102, so it installs over the last build and shows the "New in P-SMS" list once.
+versionName stays 4.1.0_Cyber-Zine. versionCode goes 4101 → 4102, so it installs over the last build and shows the "New in P-SMS" list once.
 
 "Emulator" below means Android 11, x86_64, invented data only.
 
@@ -236,32 +235,32 @@ ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug ce
 - Scheduled picker tabs, key-screen fixes: not re-checked after the last builds.
 - The emulator often shows the app as a black screen for 20–40 s after launch or install.
 
-## 13. 4.1.0_CyberKine (4104) — commit `bf9de5f`
+## 13. 4.1.0_Cyber-Zine (4104) — commit `bf9de5f`
 
-Phone-test feedback on 4103 (24 Dec, 13:52): the theme picker kept the old background until you went back a screen, and the ADVANCED filter button opened its popup with a delay. The user also asked for the name 4.1.0_CyberKine back. Everything else was "great".
+Phone-test feedback on 4103 (24 Dec, 13:52): the theme picker kept the old background until you went back a screen, and the ADVANCED filter button opened its popup with a delay. The user also asked for the name 4.1.0_Cyber-Zine back. Everything else was "great".
 
-versionName 4.1.0_CyberKine, versionCode 4104.
+versionName 4.1.0_Cyber-Zine, versionCode 4104.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
 | 1 | Theme picker sticks the old background colour when changing theme on the same screen; it changes after going back | The 4103 fix repaints the screen in place while the picker is open. Its layout listener, which repaints newly added views, kept the colours from the first time the screen was painted. The new background was painted, then the next layout put the old one back. Going back rebuilds the screen, which is why it changed then. | The listener now always repaints with the current theme. The picker still does not rebuild the screen on every tap. |
 | 2 | Delay when opening the ADVANCED filter button | The popup counted each of the four topics before it opened, and each count scanned every conversation through the spam/topic rules on the main thread. | The popup opens straight away with the filter names, and the counts appear a moment later. Each conversation is now classified once instead of once per topic. The counts are worked out the same way as before. |
-| 3 | Change to 4.1.0_CyberKine | 4103 had shortened the name to 4.1.0. | versionName is 4.1.0_CyberKine again, including the About copyright line and the 4103 changelog entry. versionCode is 4104. |
+| 3 | Change to 4.1.0_Cyber-Zine | 4103 had shortened the name to 4.1.0. | versionName is 4.1.0_Cyber-Zine again, including the About copyright line and the 4103 changelog entry. versionCode is 4104. |
 
 ### Tests
 90 unit tests pass, 0 fail (`:data:testNoAnalyticsDebugUnitTest`, `:presentation:testNoAnalyticsDebugUnitTest`, rerun).
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4104.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4104.
 
 ### Not verified
 As the user asked, there was no emulator testing this round. The two fixes were checked by reading the code and compiling only; the user will test them on the phone.
 
-## 14. 4.1.0_CyberKine (4105) — commit `d714f2c`
+## 14. 4.1.0_Cyber-Zine (4105) — commit `d714f2c`
 
 Phone-test feedback on 4104 (24 Dec): four spam messages still showed in the inbox, and the user asked to remove the portrait of the woman in a veil ("we don't want religion in this app").
 
-versionName 4.1.0_CyberKine, versionCode 4105.
+versionName 4.1.0_Cyber-Zine, versionCode 4105.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
@@ -276,16 +275,16 @@ versionName 4.1.0_CyberKine, versionCode 4105.
 94 unit tests pass, 0 fail (`:data` 28, `:presentation` 66), rerun. New tests use the four texts from the phone test, close variants, ordinary messages that must stay out of spam, and invented numbers only.
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4105. Neither removed portrait is in the APKs.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4105. Neither removed portrait is in the APKs.
 
 ### Not verified
 As the user asked, no emulator testing or screen checks this round. The user will test on the phone. Known limits: "need £X" plus a word like "offer" or "apply" is treated as a loan offer, so an ordinary text such as "Need £30 for the tickets? I'll apply for the refund" could be flagged. A message from a brand sender with no promotional wording at all is not flagged on the sender alone.
 
-## 15. 4.1.0_CyberKine (4106) — commit `a3a29c1`
+## 15. 4.1.0_Cyber-Zine (4106) — commit `a3a29c1`
 
 Phone-test feedback on 4105 (24 Dec): "There's a bug in search when searching it bugs the app out".
 
-versionName 4.1.0_CyberKine, versionCode 4106.
+versionName 4.1.0_Cyber-Zine, versionCode 4106.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
@@ -299,16 +298,16 @@ Also: the in-app changelog has an entry for build 4106.
 103 unit tests pass, 0 fail (`:data` 28, `:presentation` 75). New: `SearchHighlightTest` (5: blank query, repeated matches, accents and combining marks, a title that grows when stripped, overlapping matches) and `DemoSearchTest` (4: blank query, name before message matches, case and accents, only the given demo conversations).
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4106.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4106.
 
 ### Not verified
 As the user asked, no emulator testing or screen checks this round. The fixes were checked by unit tests and compiling only; the user will test on the phone.
 
-## 16. 4.1.0_CyberKine (4107) — commit `6336646`
+## 16. 4.1.0_Cyber-Zine (4107) — commit `6336646`
 
 Phone-test feedback on 4106 (24 Dec): "With sprites some are used loads others appear like once can you improve this?" / "Profile icons I mean"; "And make like finance a financial icon, banking a banking icon, delivery a delivery icon, people you can make people, junk make a spam icon, you get what I mean"; and "And all notes I've said since last version plz" (notification profile icons, missed calls in the spam remover, spam filters checking registered sender names).
 
-versionName 4.1.0_CyberKine, versionCode 4107.
+versionName 4.1.0_Cyber-Zine, versionCode 4107.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
@@ -326,16 +325,16 @@ Known limits: profile icons only see the sender's name and address, not the mess
 121 unit tests pass, 0 fail (`:data` 28, `:domain` 7, `:presentation` 86). New: `PortraitPickerTest` (4: even use across ordinary contacts, every portrait in exactly one kind, stable choice and no removed portraits, sender kinds) and `SenderNameAndMissedCallTest` (7: brand sender ids with ordinary text, saved name hiding a brand id, gambling brands, saved contacts with phone numbers not judged, not-spam marks, missed-call alerts, personal messages about missed calls).
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4107. Neither removed portrait is in the APKs.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4107. Neither removed portrait is in the APKs.
 
 ### Not verified
 As the user asked, no emulator testing or screen checks this round. The changes were checked by unit tests and compiling only; the user will test on the phone.
 
-## 17. 4.1.0_CyberKine (4108) — commit `fb6f74d`
+## 17. 4.1.0_Cyber-Zine (4108) — commit `fb6f74d`
 
 Notes recorded after 4107 (24 Dec, 15:33 to 15:46): version notes dialog empty and with a URL button; profile icon matching weak (DPDGroup got a person); recipient picker opens the conversation instead of selecting; hold send to schedule; funky draggable scrollbar; update the HTML; deliver the full set. Built after the user said "Go bro" at 15:46.
 
-versionName 4.1.0_CyberKine, versionCode 4108.
+versionName 4.1.0_Cyber-Zine, versionCode 4108.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
@@ -351,14 +350,14 @@ Also: the in-app changelog has an entry for build 4108.
 122 unit tests pass, 0 fail (`:data` 28, `:domain` 7, `:presentation` 87). New: glued brand sender ids get their kind (DPDGroup, RoyalMail, EvriUK, HSBCUK, PayPalUK, GarrisonBET and others; saved people stay people).
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4108. Neither removed portrait is in the APKs.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4108. Neither removed portrait is in the APKs.
 
 ### Not verified
 No emulator testing or screenshots this round, to save credit. The showcase describes the changes in text cards. The user will test on the phone.
 
-## 18. 4.1.0_CyberKine (4109) — commit `989e8d2`
+## 18. 4.1.0_Cyber-Zine (4109) — commit `989e8d2`
 
-Phone-test reports on build 4108 (24 Dec, 15:57 to 16:21). versionName 4.1.0_CyberKine, versionCode 4109.
+Phone-test reports on build 4108 (24 Dec, 15:57 to 16:21). versionName 4.1.0_Cyber-Zine, versionCode 4109.
 
 | # | Report | Cause | What changed |
 |---|---|---|---|
@@ -373,12 +372,12 @@ Phone-test reports on build 4108 (24 Dec, 15:57 to 16:21). versionName 4.1.0_Cyb
 123 unit tests pass, 0 fail. New: latest message content matches ordinary numbers to a kind.
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788. versionName 4.1.0_CyberKine, versionCode 4109. Neither removed portrait is in the APKs.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788. versionName 4.1.0_Cyber-Zine, versionCode 4109. Neither removed portrait is in the APKs.
 
 ### Not verified
 The drafts list with a saved draft, hold-send, scrollbar dragging on the phone, content-based icons and the theme screen were not checked on a screen in this build. The user will test on the phone.
 
-## 19. 4.1.0_CyberKine (4110) — commits `1dd5ae9`, `3422b64` (AGENTS.md)
+## 19. 4.1.0_Cyber-Zine (4110) — commits `1dd5ae9`, `3422b64` (AGENTS.md)
 
 Built from the notes recorded after 4109. The user said "all go for next version" at 16:33 UK on 24 Dec 2026.
 
@@ -396,9 +395,9 @@ The scrollbar and profile icons were left as in 4109.
 123 unit tests pass, 0 fail. On the emulator (universal debug APK): COMPOSE from the inbox and from Drafts opened NEW MESSAGE without freezing or crashing; Drafts showed no filter row; the dialog showed the message on cream, and SHOW CHANGES revealed a readable list. The fade back from theme selection was not checked on a screen.
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788 (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4110.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788 (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4110.
 
-## 20. 4.1.0_CyberKine (4111) — commits `dfcccc9`, `819e120` (AGENTS.md)
+## 20. 4.1.0_Cyber-Zine (4111) — commits `dfcccc9`, `819e120` (AGENTS.md)
 
 Built from the two notes recorded after 4110. The user said "Website is better thanks and go" at 17:39 UK on 24 Dec 2026.
 
@@ -413,9 +412,9 @@ The showcase keeps the simpler 4110 layout and the end-to-end encryption section
 123 unit tests pass, 0 fail. The showcase swipe, buttons, arrow keys and close were checked in headless Chrome with touch emulation. The theme back fade was not checked on a screen or emulator; the user will test on the phone.
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788 (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_CyberKine, versionCode 4111.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate SHA-256 0c591d7d91bcde24de5bec1c3fbfd13b5775cabce5709be55d7097ece57b2788 (v1, v2 and v3 verified with apksigner 29.0.3). versionName 4.1.0_Cyber-Zine, versionCode 4111.
 
-## 21. 4.1.0_CyberKine (4112) — commit `f4a26dd`
+## 21. 4.1.0_Cyber-Zine (4112) — commit `f4a26dd`
 
 | # | Note | What was found | What changed |
 |---|---|---|---|
@@ -428,13 +427,13 @@ ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug ce
 123 unit tests pass, 0 fail. Nothing was checked on a screen or emulator in this build.
 
 ### APKs
-ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate, verified with apksigner 29.0.3. versionName 4.1.0_CyberKine, versionCode 4112.
+ARM-only (arm64-v8a + armeabi-v7a), zipaligned, signed with the Android debug certificate, verified with apksigner 29.0.3. versionName 4.1.0_Cyber-Zine, versionCode 4112.
 
 ### Not verified
 - The theme-back cause (animator duration scale 0) is inferred from the recording and the code, not from the phone's settings.
 - The popup styling relies on reading the app's window list by reflection; if Android refuses, popups keep the old look. Popup menus from the toolbar are not dialogs and are not restyled.
 
-## 22. 4.1.0_CyberKine (4113) — commit `4906e27`
+## 22. 4.1.0_Cyber-Zine (4113) — commit `4906e27`
 
 Phone-test fixes for 4112. Release build only: there is no 4113 debug APK, and nothing was checked on a phone or emulator.
 
@@ -459,7 +458,7 @@ Phone-test fixes for 4112. Release build only: there is no 4113 debug APK, and n
 
 The showcase has a NEW IN 4113 section and updated comparison rows, still split into Theme and Mechanics.
 
-## 23. 4.1.0_CyberKine (4114) — commit `e2cde9a`
+## 23. 4.1.0_Cyber-Zine (4114) — commit `e2cde9a`
 
 | Problem | Cause | Change |
 |---|---|---|
@@ -477,7 +476,7 @@ Section 22 row 1 names the picture over Settings as the likely cause. That was n
 - The release APK needs a phone test: open Theme, change it, go back, then tap the other rows.
 - After a theme change the Sync progress bar may not move, although the sync runs (`progressAnimator` in `SettingsController` keeps the old bar).
 
-## 24. 4.1.0_CyberKine (4115) — code commit `c18ff30`, notes commits `d9fd292`, `9a02d56`
+## 24. 4.1.0_Cyber-Zine (4115) — code commit `c18ff30`, notes commits `d9fd292`, `9a02d56`
 
 Fixes for every item from the four 4114 bug sweeps and the 31 Dec notes.
 
@@ -522,7 +521,7 @@ Fixes for every item from the four 4114 bug sweeps and the 31 Dec notes.
 | F12 | Scheduled messages not reset after app update or force-stop | Only BOOT_COMPLETED | Also MY_PACKAGE_REPLACED, and alarms reset at app start | Fixed, phone test |
 | N1 | Clipboard timer setting | Copied text never cleared | Settings > Clear copied text: Off / 1 / 4 (default) / 10 minutes; clears only if still the app's clip; alarm plus check when app returns to foreground; keys marked sensitive | Fixed, phone test |
 | N2 | About > Changelog opened external URL | Navigator opened GitHub releases | Full changelog of every build shown in the app, themed light/dark by pack | Fixed, phone test |
-| N3 | About credits | No Frog Intel credit | Added Cyber Kine developer: Frog Intel, github.com/frogintel, note Frog Intel has no contact; originals kept | Fixed |
+| N3 | About credits | No Frog Intel credit | Added Cyber-Zine developer: Frog Intel, github.com/frogintel, note Frog Intel has no contact; originals kept | Fixed |
 
 ### Notes and limits
 - Clipboard timer: an alarm is set when the app copies text. Android 10 and later only let the app in front read the clipboard, so if the alarm fires while the app is in the background it usually cannot check the clip. The check then runs the next time any app screen comes to the front, and clears the clip only if it is still the text the app copied. The copied text is kept in the app's private preferences until then.
@@ -545,7 +544,7 @@ Saved in `/workspace/psms-work/future-ideas.md` on 31 Dec 2026, not scheduled. N
 
 ## Build 4115 (revision 2) — 31 Dec 2026
 
-Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 4115 revision 1). Fixes every issue reported from the 4115 phone test:
+Same `versionCode 4115` and `versionName "4.1.0_Cyber-Zine"` (reinstallable over 4115 revision 1). Fixes every issue reported from the 4115 phone test:
 
 | # | Issue | Root cause | Fix |
 |---|---|---|---|
@@ -554,7 +553,7 @@ Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 
 | R2-3 | Settings Theme colour swatch blended into background on light and dark packs | Plain filled circle with no outline | `GradientDrawable` oval with a 2dp contrasting stroke ring (light ring on dark packs, dark ring on light packs). |
 | R2-4 | Chat top bar icons were plain grey/dark line icons, not zine-styled | `QkThemedActivity` flat-tinted menu icons with `textSecondary` | Added `getUntintedMenuItems()` opt-out and styled `call`, `encrypted`, `raw`, `info`, `search`, `add`, and overflow icons as Cyber-Zine sticker badges with bold borders, hard offset drop shadows, and active light/dark pack colours. |
 | R2-5 | Settings > About > Changelog missing 4115 | 4115 rev 1 APK was built before 4115 was added to `changelog.json` | Updated `data/src/main/assets/changelog.json` with 4115 + Revision 2 before building; `AboutController` sorts descending by `versionCode`. |
-| R2-6 | NEW IN P-SMS dialog SHOW CHANGES showed only "Version 4.1.0_CyberKine" | `assets/changelog.json` inside 4115 rev 1 APK lacked 4115, and `ChangelogManagerImpl` returned empty when `seen == versionCode` | Compiled 4115 into `assets/changelog.json` and added fallback in `ChangelogManagerImpl` to show the current build's notes whenever `changelogs` would be empty. |
+| R2-6 | NEW IN P-SMS dialog SHOW CHANGES showed only "Version 4.1.0_Cyber-Zine" | `assets/changelog.json` inside 4115 rev 1 APK lacked 4115, and `ChangelogManagerImpl` returned empty when `seen == versionCode` | Compiled 4115 into `assets/changelog.json` and added fallback in `ChangelogManagerImpl` to show the current build's notes whenever `changelogs` would be empty. |
 | R2-7 | About credits order and formatting | Shared lines, originals first | Each credit on its own line, Frog Intel first across Developer, Source code, and Contact. |
 | R2-8 | Widget: Demo Mode compose button did nothing; normal mode row tap did not open chat | All 3 `PendingIntent`s shared `requestCode = 0` and `MainActivity` without distinct actions or Android 12+ `FLAG_MUTABLE` on `setPendingIntentTemplate` | Distinct `requestCode` (`appWidgetId * 10 + 1/2/3`) and actions, `FLAG_IMMUTABLE` for header/compose, `FLAG_MUTABLE` for row template, `demo_compose` opens demo chat via `MainViewModel`, `MainActivity.onNewIntent` calls `setIntent(intent)`. |
 | R2-9 | Attachment open/share with narrowed FileProvider | `provider_paths.xml` narrowed to `QKSMS/` | Verified `savePart` writes to `QKSMS/Media` and `viewFile`/`shareFile` only use `savePart` files; added app-private `cache-path` and `files-path` entries while keeping external storage strictly under `QKSMS/`. |
@@ -566,7 +565,7 @@ Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 
 
 ## Build 4115 (revision 3) — 31 Dec 2026
 
-Same versionCode 4115 and versionName "4.1.0_CyberKine"; installs over 4115 (revision 2).
+Same versionCode 4115 and versionName "4.1.0_Cyber-Zine"; installs over 4115 (revision 2).
 
 | # | Issue or request | Root cause | Fix |
 |---|---|---|---|
@@ -580,7 +579,7 @@ Verification: 131 unit tests pass, 0 failures. ARM-only zipaligned debug and rel
 
 ## Build 4115 (revision 4) — 31 Dec 2026
 
-Same versionCode 4115 and versionName "4.1.0_CyberKine"; installs over 4115 (revision 3). Only the release APK was built for this revision.
+Same versionCode 4115 and versionName "4.1.0_Cyber-Zine"; installs over 4115 (revision 3). Only the release APK was built for this revision.
 
 - **Selective backup:** the backup button opens a themed sheet with seven ticks, all ticked at first: Messages (SMS/MMS), Drafts, Scheduled messages, Chat pins, archive, names & per-chat settings, Custom portraits/icons, Settings & theme, Block list. A small line says encryption keys are not included because backups are not encrypted.
 - **Coverage:** Settings & theme stores every default SharedPreferences value except encryption keys, the reset phrase, Demo Mode, and per-chat keys. Per-chat keys (notifications, previews, wake, vibration, ringtone, per-recipient theme and theme pack, spam marks) are stored in the chat-state section by recipient, because thread and recipient ids differ between phones. Portraits store group keys by recipients. Hidden-message markers and the temporary clipboard-clear store are not backed up, because they point at device-specific rows or hold copied text.
