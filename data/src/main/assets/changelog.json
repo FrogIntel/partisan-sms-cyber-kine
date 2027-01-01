@@ -283,7 +283,7 @@
   },
   {
     "versionCode": "4102",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [
       "Advanced filters open in their own popup",
       "Try and test link tracker stripping, including a text to yourself",
@@ -303,7 +303,7 @@
   },
   {
     "versionCode": "4103",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "improved": [
       "Spam filter catches loan and lending spam, including disguised spellings",
       "Spam filter catches gambling spam such as casino, free spins and betting offers"
@@ -320,7 +320,7 @@
   },
   {
     "versionCode": "4104",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "fixed": [
       "Theme picker: the background now changes straight away when you pick a theme, without going back a screen",
       "ADVANCED filter button: the popup now opens straight away, and the counts appear a moment later"
@@ -328,7 +328,7 @@
   },
   {
     "versionCode": "4106",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "fixed": [
       "Search: typing only spaces no longer freezes the app",
       "Search in Demo Mode now searches the demo conversations only"
@@ -336,7 +336,7 @@
   },
   {
     "versionCode": "4107",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "improved": [
       "Profile icons: every portrait is now used about equally often, and each contact keeps the same icon",
       "Profile icons match the sender: delivery, banking, finance, junk/spam, shop adverts, or people",
@@ -349,7 +349,7 @@
   },
   {
     "versionCode": "4108",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [
       "Recipient picker: tap rows to tick or untick them, see the selected people in a list at the top, then press DONE to batch a group message",
       "Hold the send button: it turns into a timer, and letting go opens the scheduled message time picker",
@@ -364,7 +364,7 @@
   },
   {
     "versionCode": "4109",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [
       "DRAFTS in the side menu lists every conversation with a saved draft, including drafts of new messages"
     ],
@@ -380,7 +380,7 @@
   },
   {
     "versionCode": "4110",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [],
     "improved": [
       "New in P-SMS now opens with a short message and a Show changes option. The changes appear when you tap it, in dark text on the cream box",
@@ -392,7 +392,7 @@
   },
   {
     "versionCode": "4111",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [],
     "improved": [],
     "fixed": [
@@ -401,7 +401,7 @@
   },
   {
     "versionCode": "4112",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [],
     "improved": [
       "All popups use the zine style and follow the light or dark theme",
@@ -413,7 +413,7 @@
   },
   {
     "versionCode": "4113",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [
       "Haptic feedback on popup buttons, following Settings > Haptic feedback"
     ],
@@ -431,7 +431,7 @@
   },
   {
     "versionCode": "4114",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [],
     "improved": [],
     "fixed": [
@@ -441,14 +441,14 @@
   },
   {
     "versionCode": "4115",
-    "versionName": "4.1.0_CyberKine",
+    "versionName": "4.1.0_Cyber-Zine",
     "added": [
       "Revision 4: Backup asks what to include: Messages, Drafts, Scheduled messages, Chat pins, archive, names & per-chat settings, Custom portraits/icons, Settings & theme and Block list, all ticked at first. Encryption keys are never included",
       "Revision 3: Tap a profile icon in the chat list or Chat Details to choose a Cyber-Zine portrait, or reset to the automatic icon",
       "Settings: Clear copied text chooses when text copied from the app is cleared from the clipboard: Off, 1, 4 (default) or 10 minutes. Only text the app copied is cleared",
       "Copied encryption keys are marked sensitive, so supported keyboards hide the preview",
       "Settings > About > Changelog shows the full changelog of every build inside the app",
-      "About credits Frog Intel as the Cyber Kine developer and adds github.com/frogintel"
+      "About credits Frog Intel as the Cyber-Zine developer and adds github.com/frogintel"
     ],
     "improved": [
       "Demo Mode also covers the home-screen widget, notifications, the quick-reply popup, app shortcuts and share targets, so they no longer show real chats",
