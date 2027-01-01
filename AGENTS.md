@@ -1,4 +1,3 @@
-# AGENTS.md — working notes for Partisan-SMS
 
 Notes for any AI agent (or human) picking this project up. Read this before changing code.
 
@@ -174,43 +173,43 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 - **Build notes:** the unit test task for `:data` is `:data:testNoAnalyticsDebugUnitTest` (there is no `testDebugUnitTest`). Release signing only reads the keystore when `CI=true`; with no P-SMS keystore, `keystore` = a copy of `~/.android/debug.keystore` (password `android`, alias `androiddebugkey`) with `CI=true` signs the release with the debug certificate. Do not commit `keystore`.
 - **Delivered APKs** are ARM-only: strip `lib/x86` and `lib/x86_64`, `zipalign -p 4`, sign with `apksigner` and the debug keystore.
 
-## 4.1.0_CyberKine (4104) — commit bf9de5f
+## 4.1.0_Cyber-Zine (4104) — commit bf9de5f
 
-- **Version:** versionName `4.1.0_CyberKine` again (was `4.1.0` in 4103), versionCode `4104`. About copyright: `© 2014–2026 · P-SMS 4.1.0_CyberKine, GPL v3.0`.
+- **Version:** versionName `4.1.0_Cyber-Zine` again (was `4.1.0` in 4103), versionCode `4104`. About copyright: `© 2014–2026 · P-SMS 4.1.0_Cyber-Zine, GPL v3.0`.
 - **Theme picker background stayed old until going back:** the 4103 rapid-switch fix added one `OnGlobalLayoutListener` per activity, but that listener captured the `recolor` closure and `spec` of the *first* `applyPackSurfaces()` call. A theme picked while the picker was open was painted in place, then the next layout pass ran the stale listener and painted the old pack's colours back. Fix: the listener calls `packLayoutRepaint`, which every `applyPackSurfaces()` call replaces with the current pack's repaint (`QkThemedActivity.kt`). Still no recreate on each tap while the picker is open; the one recreate on close is unchanged.
 - **ADVANCED popup delay:** `showAdvancedFilters()` counted four topics on the main thread before `dialog.show()`, and each count scanned all conversations through `TopicRules.topicOf`. Now the popup shows with the names only, and the counts are filled in after two `decorView.post`s (after the first draw). `countTopics()` classifies each conversation once for all topics, with the same result as before.
 - **Release build:** needs `CI=true keystore_password=android key_alias=androiddebugkey key_password=android` with `keystore` = copy of `~/.android/debug.keystore`.
 - **Packaging:** `zip` is not installed on the box; strip `lib/x86*` and old `META-INF` signatures with Python `zipfile`, then `zipalign -p 4` and `apksigner` (build-tools 29.0.3).
 
-## 4.1.0_CyberKine (4105) — commit d714f2c
+## 4.1.0_Cyber-Zine (4105) — commit d714f2c
 
-- **Version:** versionName `4.1.0_CyberKine`, versionCode `4105`.
+- **Version:** versionName `4.1.0_Cyber-Zine`, versionCode `4105`.
 - **Loan offers without a lending word** (`LoanSpamRules.isLoanOfferWithoutLendingWord`): "need £500 ... apply/payout", "approved your £300" / "approved for £...", "fast payout". These run on the raw lower-case text, because `normalise()` turns the digits of amounts into letters ("£300" -> "£eoo").
 - **Gambling brand senders and bonus offers** (`GamblingSpamRules.isGamblingBrandSender`, `isBonusOffer`): sender words ending in bet/spins/casino etc. count as gambling; "G.BP"/"G BP" count as money; bonus offers that name no game are caught. Bonus checks also use raw lower-case text.
 - **Sender label:** the spam rules get `TopicRules.senderLabel(title, addresses)` (title plus addresses), because a saved contact name hides the sender id.
 - **Portraits:** `avatar_zine_10.png` and `avatar_zine_21.png` were removed at the user's request (religious dress). `AvatarView.removedPortraits` maps 10 -> 9 and 21 -> 22; do not add them back.
 - **Tests:** 94 unit tests (was 90).
 
-## 4.1.0_CyberKine (4106) — commit a3a29c1
+## 4.1.0_Cyber-Zine (4106) — commit a3a29c1
 
-- **Version:** versionName `4.1.0_CyberKine`, versionCode `4106`.
+- **Version:** versionName `4.1.0_Cyber-Zine`, versionCode `4106`.
 - **Search freeze:** a query of only spaces passed the `length >= 2` check and was then trimmed to `""`. `SearchAdapter` looped forever on `indexOf("")`. Highlighting now goes through `common/util/SearchHighlight.ranges(title, query)`, which returns nothing for a blank query, advances by at least 1, and maps matches from the accent-stripped title back to the original title with clamped bounds. Keep using it for any search highlight.
 - **Blank search input:** `MainViewModel.queryChangedIntent` returns to the inbox when the text is blank and filters out an empty trimmed query.
 - **Demo Mode search:** `MainViewModel` skips `searchConversations` (returns an empty list) while `prefs.demoMode` is on. `MainActivity` shows `feature/demo/DemoSearchAdapter` on the Searching page in Demo Mode, with results from `DemoSearch.search` over `DemoData`. Tapping a result opens `DemoComposeActivity`. Real search is unchanged when Demo Mode is off.
 - **Tests:** 103 unit tests (`:data` 28, `:presentation` 75).
 
-## 4.1.0_CyberKine (4107) — commit 6336646
+## 4.1.0_Cyber-Zine (4107) — commit 6336646
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4107.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4107.
 - **Profile icons:** portrait choice moved from `AvatarView` to `common/util/PortraitPicker.kt` (pure Kotlin, tested). `PortraitPicker.kindOf(name, address)` sorts the sender into DELIVERY (4, 12, 13, 14), BANKING (15 vault), FINANCE (17 payment terminal, 16 padlock), JUNK (22 skull with envelopes, 23 masked figure), ADVERT (18 megaphone, 19 shopping bag) or PEOPLE (the 16 faces: 1, 2, 3, 5, 6, 7, 8, 9, 11, 20, 24, 25, 26, 27, 28, 29). Within the kind, `mixed(seed) % group.size` picks the portrait, where seed is the contact name or else the address, so it is stable. Before, most senders fell into an "everyone" list of 13 portraits and the other 14 only appeared for rare topic words. Portraits 10 and 21 stay removed (`drawableName` maps them to 9 and 22). Notifications use the same picker.
 - **Notification profile icons:** `NotificationManagerImpl.profileBitmap` uses the contact photo, else the sender's portrait, for the MessagingStyle person icon and the large icon.
 - **Missed calls:** `MissedCalls.isMissedCall`; `TopicRules.Topic.MISSED_CALL`. The spam manager has a MISSED CALLS chip; PURGE deletes the selected conversations as before. Demo Mode has one invented missed-call alert (id 30).
 - **Sender-name spam:** `SenderNameSpam.isSpamSenderLabel` runs in `TopicRules.classify` when the keywords rule is on. It only judges labels with no phone number or short code (3+ digit numeric piece), so saved contact names with phone numbers are not judged. "Not spam" marks still win.
 - **Tests:** 121 unit tests (`:data` 28, `:domain` 7, `:presentation` 86).
 
-## 4.1.0_CyberKine (4108) — commit fb6f74d
+## 4.1.0_Cyber-Zine (4108) — commit fb6f74d
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4108.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4108.
 - **New in P-SMS dialog:** the list was a RecyclerView with wrap_content height inside a ConstraintLayout chain, and it showed nothing. `changelog_dialog.xml` now uses a ScrollView with a LinearLayout (`changelogList`) that `ChangelogDialog` fills directly. The MORE button (it opened the GitHub releases page) is gone; DISMISS stays. `ChangelogManagerImpl` adds the 4107 entries again when the last seen version is 4107, because that dialog was empty but marked as seen.
 - **Profile icons:** `PortraitPicker` also matches brand names glued to other letters (DPDGroup, RoyalMail, EvriUK, HSBCUK, PayPalUK...). Short brands (DPD, DHL, UPS, TSB, RBS) count at the start of a sender word. Loose brand matching only applies when the address is an alphanumeric sender id, or there is no separate contact name, so saved people keep people portraits.
 - **Recipient picker:** `ContactsViewModel` no longer finishes on a tap. A tap ticks or unticks the recipients in `ContactsState.picked`. `ContactsActivity` shows them in a bar at the top with DONE; DONE returns all of them. `ComposeItemAdapter` highlights and ticks picked rows. Used for new, group and scheduled messages, which all open this picker.
@@ -218,9 +217,9 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 - **Scrollbar:** `common/widget/ZineScrollBar.kt`, installed from `QkThemedActivity.onPostCreate` on every RecyclerView (lists added later are picked up on layout). Lists in a LinearLayout or FrameLayout are wrapped in a FrameLayout. Horizontal lists are skipped.
 - **Tests:** 122 unit tests (`:data` 28, `:domain` 7, `:presentation` 87).
 
-## 4.1.0_CyberKine (4109) — commit 989e8d2
+## 4.1.0_Cyber-Zine (4109) — commit 989e8d2
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4109.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4109.
 - **New in P-SMS dialog:** the notes were white (dark-theme text colour) on the cream dialog. `ChangelogDialog` sets dark ink on title, version, notes and DISMISS, and fills `changelogList` on its own layout. If the last seen version is 4108, `ChangelogManagerImpl` adds the 4107 and 4108 entries again.
 - **Drafts:** side menu DRAFTS -> `MainPage.Drafts`, data from `ConversationRepository.getDraftConversations()`. `saveDraftForAddresses` keeps drafts of new messages that have no conversation yet. Demo Mode shows no real drafts.
 - **Hold send:** release after a hold calls `openSchedulePicker()` -> `requestDatePicker()` (calendar, then clock) directly.
@@ -228,9 +227,9 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 - **Profile icons:** `PortraitPicker.kindOf(name, address, spam, content)` reads the latest message when the sender alone gives PEOPLE and there is no saved contact name. `AvatarView.setRecipient(recipient, content)` and `GroupAvatarView.content` pass it.
 - **Tests:** 123 unit tests pass.
 
-## 4.1.0_CyberKine (4110) — commit 1dd5ae9
+## 4.1.0_Cyber-Zine (4110) — commit 1dd5ae9
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4110.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4110.
 - **New in P-SMS dialog:** opens with a short message and a SHOW CHANGES button (`changelogIntro`, `changelogReveal` in `changelog_dialog.xml`); the list (`changelogScroll`) is hidden until tapped, and the button then reads HIDE CHANGES. The dialog content and window are painted cream (#FFFDF6) and all text dark ink (#111111), set again on show. No MORE button. If the last seen version is 4109, `ChangelogManagerImpl` adds the 4107 to 4109 entries again, because the 4109 list was washed out.
 - **Compose freeze (Drafts and inbox):** 4109 changed draft saving on pause to `conversation.blockingFirst(null)`. A new message opens the contact picker straight away, which pauses compose before any conversation exists, so the main thread waited forever (ANR, seen by the user as a crash). It now reads the current value without blocking (`listOfNotNull(...)`, because RxJava map cannot return null).
 - **Drafts filters:** `MainActivity.render` hides `zineFilters` on the Drafts page.
@@ -238,26 +237,26 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 - **Scrollbar and profile icons:** unchanged from 4109.
 - **Tests:** 123 unit tests pass. On the emulator, COMPOSE from the inbox and from Drafts opened NEW MESSAGE without freezing, Drafts showed no filters, and the dialog showed the message, then the readable list.
 
-## 4.1.0_CyberKine (4111) — theme back fade
+## 4.1.0_Cyber-Zine (4111) — theme back fade
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4111.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4111.
 - **Theme back glitch (phone test of 4110):** on a pop, Conductor 2.1.5 adds the screen being revealed (Settings) *below* the screen being popped (theme picker). The 4110 `QkFadeChangeHandler` faded Settings in from alpha 0 while the opaque picker stayed on top, so nothing changed on screen; when the animation ended the picker was removed and Settings appeared in one step. Now on a pop the handler keeps Settings opaque and fades the picker (on top) out from 1 to 0 over 320 ms.
 - **Rebuild after the picker:** if the theme changed while the picker was open, `ThemePickerController.onDetach` calls `recreateIfThemeChangedWhilePickerOpen()`, which runs `recreate()` when the picker view is removed at the end of the pop. That swap had no transition. It now stores a picture of the window (`ThemeSwitchGuard.snapshotBeforeRecreate`, `captureWindow()`), calls `overridePendingTransition(0, 0)`, and the rebuilt activity puts that picture over the new screen in `onPostCreate` and fades it out over 260 ms (`fadeInAfterThemePickerRecreate`). The picture is dropped if it is older than 3 s.
 - **Showcase HTML:** the zoom dialog now slides between the screenshots of the same album (swipe, drag, ‹ › buttons, arrow keys), with a counter and a close button.
 - **Tests:** 123 unit tests pass (domain 7, data 28, presentation 88).
 
-## 4.1.0_CyberKine (4112) — theme back, zine popups, NEW badge, showcase comparison
+## 4.1.0_Cyber-Zine (4112) — theme back, zine popups, NEW badge, showcase comparison
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4112.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4112.
 - **Theme back (phone recording of 4111):** frames showed the theme picker cut straight to Settings with no blended frames, then, after the rebuild that follows a theme change, one frame of Settings scrolled to the top with an unpainted GENERAL header before the list jumped back to its place. The 4110/4111 fades and the rebuild overlay all used Android animators (`ObjectAnimator`, `View.animate()`), which follow the system animator duration scale; with that scale at 0 they end in their first frame. The app already works around this for the badge ripple (`zineFeedback.kt`). `QkFadeChangeHandler` is now a plain `ControllerChangeHandler` that fades the picker (on top) out over 320 ms using `postOnAnimation` and elapsed real time, then removes it and completes the change. The rebuild overlay (`fadeInAfterThemePickerRecreate`) is also frame-clock driven: it holds the picture of the faded-in Settings for 120 ms, covering the rebuilt list until it has laid out and restored its scroll position, then fades it out over 280 ms.
 - **Popups:** `common/widget/ZineDialogStyle.kt`, installed from `QKApplication.onCreate`. Each activity window's callback is wrapped; when the activity loses focus, the app's other window roots (dialogs, date/time pickers) are styled. The roots come from the activity `WindowManager`'s `mGlobal`/`mViews` fields via reflection; if that fails, popups keep their old look. Style: paper box with a 3dp ink outline, title on a stamped accent slab in the display font, positive button filled with the accent, negative/neutral outlined boxes, custom `QkDialog` and changelog buttons boxed too. Light/dark follows the active pack (`colors.themePack().dark`): light = cream #FFFDF6 paper and #1C1C1C ink with #111 outline; dark = #141414 paper and #F2F0E6 ink and outline. Button labels and actions are unchanged. The changelog dialog, which was always cream, now follows the theme too.
 - **NEW badge:** before, `openMostRecentUnread()` opened the unread inbox conversation with the newest `lastMessage.date` (descending), and in Demo Mode the first unread demo chat in list order. Now it sorts ascending and opens the oldest unread one; Demo Mode takes the last unread demo chat in list order.
-- **Showcase HTML:** new COMPARE section, a side-by-side table of Partisan SMS 4.0.0 (`/workspace/partisan-sms-app`, versionCode 4007) and 4.1.0_CyberKine 4112, based on a source diff. Encryption section and image swipe unchanged.
+- **Showcase HTML:** new COMPARE section, a side-by-side table of Partisan SMS 4.0.0 (`/workspace/partisan-sms-app`, versionCode 4007) and 4.1.0_Cyber-Zine 4112, based on a source diff. Encryption section and image swipe unchanged.
 - **Tests:** 123 unit tests pass.
 
-## 4.1.0_CyberKine (4113) — phone fixes, release only
+## 4.1.0_Cyber-Zine (4113) — phone fixes, release only
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4113. Only the release APK was built. Not checked on a phone or emulator.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4113. Only the release APK was built. Not checked on a phone or emulator.
 - **Light text on cream tape and lime plates:** `ZineDialogStyle` styled every window in the app's window list, including other activities, so New message, Settings and others were painted as popups (light ink, 3dp outline). It now styles only `TYPE_APPLICATION` windows (dialogs). Never remove that check.
 - **Contrast rule:** ink follows the colour directly behind the text, not the app theme. In popups use `ZineDialogStyle.inkOn(surface)`; artwork without a known colour keeps its own ink. On screens, text on cream tape stays `@color/zine_ink`.
 - **Popup titles:** list rows reuse the id `title`, so only a title outside a RecyclerView/AdapterView is stamped.
@@ -268,18 +267,18 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 - **Release signing:** pass `-Pandroid.injected.signing.store.file/.store.password/.key.alias/.key.password` for the Android debug keystore; without them `validateSigningNoAnalyticsRelease` fails.
 - **Tests:** 126 unit tests pass.
 
-## 4.1.0_CyberKine (4114) — Theme row and settings taps, real cause
+## 4.1.0_Cyber-Zine (4114) — Theme row and settings taps, real cause
 
-- **Version:** versionName 4.1.0_CyberKine, versionCode 4114. Release and debug APKs built. Not tried on a phone.
+- **Version:** versionName 4.1.0_Cyber-Zine, versionCode 4114. Release and debug APKs built. Not tried on a phone.
 - **Cause:** `QkFadeChangeHandler` had `durationMs` as a default constructor parameter from 4112. R8 removed the unused no-argument constructor in release builds, and Conductor throws when a change handler has none. Tapping Theme therefore failed inside the settings click handler, which also ends the shared click subscription for every row. Debug builds keep the constructor, so they never showed it. The 4113 fixes were kept, but they were not the cause.
 - **Rule:** change handlers have a constructor without parameters, and `proguard-rules.pro` keeps it. After changing one, check the release dex, not only debug: `dexdump` must list `<init>` with type `()V`.
 - **Demo Mode switch:** all switches share the id `checkbox`, so restored view state gives each one the last row's value. `render()` corrects the others. Demo Mode is set in `onAttach`, after the restore.
 - **Known, not changed:** `progressAnimator` in `SettingsController` is lazy, so after a rebuild the Sync progress bar may not move, although the sync runs.
 - **Tests:** 126 unit tests pass.
 
-## 4.1.0_CyberKine (4115) — bug sweep fixes
+## 4.1.0_Cyber-Zine (4115) — bug sweep fixes
 
-- **Version:** versionCode 4115, versionName 4.1.0_CyberKine, code commit `c18ff30`, notes commit `d9fd292`. 126 unit tests pass. Not tried on a phone.
+- **Version:** versionCode 4115, versionName 4.1.0_Cyber-Zine, code commit `c18ff30`, notes commit `d9fd292`. 126 unit tests pass. Not tried on a phone.
 - **Demo Mode privacy:** `prefs.demoMode` is now also read by the widget (`WidgetAdapter`, `WidgetProvider`), `NotificationManagerImpl`, `QkReplyActivity`, `ShortcutManagerImpl`, `QkChooserTargetService`, `ComposeActivity` (redirects to MainActivity) and the FLAG_SECURE checks. The Demo Mode switch in `SettingsPresenter` refreshes the widget and shortcuts and clears notifications when turned on. Widget rows in demo mode send `screen=demo`.
 - **Encryption outside the chat:** `data/.../util/OutgoingEncryption.kt` encrypts notification, quick-reply and respond-via-message replies.
 - **Clipboard:** `ClipboardUtils` records copied text and schedules `ClipboardClearReceiver`; the choice is `clipboardClearChoice` in default SharedPreferences (0 off, 1, 2 = 4 min default, 3 = 10 min).
@@ -327,7 +326,7 @@ git -c user.name="Local User" -c user.email="local@polydev" commit -m "why, not 
 | F12 | Scheduled messages not reset after app update or force-stop | Only BOOT_COMPLETED | Also MY_PACKAGE_REPLACED, and alarms reset at app start | Fixed, phone test |
 | N1 | Clipboard timer setting | Copied text never cleared | Settings > Clear copied text: Off / 1 / 4 (default) / 10 minutes; clears only if still the app's clip; alarm plus check when app returns to foreground; keys marked sensitive | Fixed, phone test |
 | N2 | About > Changelog opened external URL | Navigator opened GitHub releases | Full changelog of every build shown in the app, themed light/dark by pack | Fixed, phone test |
-| N3 | About credits | No Frog Intel credit | Added Cyber Kine developer: Frog Intel, github.com/frogintel, note Frog Intel has no contact; originals kept | Fixed |
+| N3 | About credits | No Frog Intel credit | Added Cyber-Zine developer: Frog Intel, github.com/frogintel, note Frog Intel has no contact; originals kept | Fixed |
 
 ## Future ideas (not built)
 
@@ -338,7 +337,7 @@ Saved in `/workspace/psms-work/future-ideas.md` on 31 Dec 2026, not scheduled. N
 
 ## Build 4115 (revision 2) — 31 Dec 2026
 
-Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 4115 revision 1). Fixes every issue reported from the 4115 phone test:
+Same `versionCode 4115` and `versionName "4.1.0_Cyber-Zine"` (reinstallable over 4115 revision 1). Fixes every issue reported from the 4115 phone test:
 
 | # | Issue | Root cause | Fix |
 |---|---|---|---|
@@ -347,7 +346,7 @@ Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 
 | R2-3 | Settings Theme colour swatch blended into background on light and dark packs | Plain filled circle with no outline | `GradientDrawable` oval with a 2dp contrasting stroke ring (light ring on dark packs, dark ring on light packs). |
 | R2-4 | Chat top bar icons were plain grey/dark line icons, not zine-styled | `QkThemedActivity` flat-tinted menu icons with `textSecondary` | Added `getUntintedMenuItems()` opt-out and styled `call`, `encrypted`, `raw`, `info`, `search`, `add`, and overflow icons as Cyber-Zine sticker badges with bold borders, hard offset drop shadows, and active light/dark pack colours. |
 | R2-5 | Settings > About > Changelog missing 4115 | 4115 rev 1 APK was built before 4115 was added to `changelog.json` | Updated `data/src/main/assets/changelog.json` with 4115 + Revision 2 before building; `AboutController` sorts descending by `versionCode`. |
-| R2-6 | NEW IN P-SMS dialog SHOW CHANGES showed only "Version 4.1.0_CyberKine" | `assets/changelog.json` inside 4115 rev 1 APK lacked 4115, and `ChangelogManagerImpl` returned empty when `seen == versionCode` | Compiled 4115 into `assets/changelog.json` and added fallback in `ChangelogManagerImpl` to show the current build's notes whenever `changelogs` would be empty. |
+| R2-6 | NEW IN P-SMS dialog SHOW CHANGES showed only "Version 4.1.0_Cyber-Zine" | `assets/changelog.json` inside 4115 rev 1 APK lacked 4115, and `ChangelogManagerImpl` returned empty when `seen == versionCode` | Compiled 4115 into `assets/changelog.json` and added fallback in `ChangelogManagerImpl` to show the current build's notes whenever `changelogs` would be empty. |
 | R2-7 | About credits order and formatting | Shared lines, originals first | Each credit on its own line, Frog Intel first across Developer, Source code, and Contact. |
 | R2-8 | Widget: Demo Mode compose button did nothing; normal mode row tap did not open chat | All 3 `PendingIntent`s shared `requestCode = 0` and `MainActivity` without distinct actions or Android 12+ `FLAG_MUTABLE` on `setPendingIntentTemplate` | Distinct `requestCode` (`appWidgetId * 10 + 1/2/3`) and actions, `FLAG_IMMUTABLE` for header/compose, `FLAG_MUTABLE` for row template, `demo_compose` opens demo chat via `MainViewModel`, `MainActivity.onNewIntent` calls `setIntent(intent)`. |
 | R2-9 | Attachment open/share with narrowed FileProvider | `provider_paths.xml` narrowed to `QKSMS/` | Verified `savePart` writes to `QKSMS/Media` and `viewFile`/`shareFile` only use `savePart` files; added app-private `cache-path` and `files-path` entries while keeping external storage strictly under `QKSMS/`. |
@@ -359,7 +358,7 @@ Same `versionCode 4115` and `versionName "4.1.0_CyberKine"` (reinstallable over 
 
 ## Build 4115 (revision 3) — 31 Dec 2026
 
-Same versionCode 4115 and versionName "4.1.0_CyberKine"; installs over 4115 (revision 2).
+Same versionCode 4115 and versionName "4.1.0_Cyber-Zine"; installs over 4115 (revision 2).
 
 | # | Issue or request | Root cause | Fix |
 |---|---|---|---|
@@ -373,7 +372,7 @@ Verification: 131 unit tests pass, 0 failures. ARM-only zipaligned debug and rel
 
 ## Build 4115 (revision 4) — 31 Dec 2026
 
-Same versionCode 4115 and versionName "4.1.0_CyberKine"; installs over 4115 (revision 3). Only the release APK was built for this revision.
+Same versionCode 4115 and versionName "4.1.0_Cyber-Zine"; installs over 4115 (revision 3). Only the release APK was built for this revision.
 
 - **Selective backup:** the backup button opens a themed sheet with seven ticks, all ticked at first: Messages (SMS/MMS), Drafts, Scheduled messages, Chat pins, archive, names & per-chat settings, Custom portraits/icons, Settings & theme, Block list. A small line says encryption keys are not included because backups are not encrypted.
 - **Coverage:** Settings & theme stores every default SharedPreferences value except encryption keys, the reset phrase, Demo Mode, and per-chat keys. Per-chat keys (notifications, previews, wake, vibration, ringtone, per-recipient theme and theme pack, spam marks) are stored in the chat-state section by recipient, because thread and recipient ids differ between phones. Portraits store group keys by recipients. Hidden-message markers and the temporary clipboard-clear store are not backed up, because they point at device-specific rows or hold copied text.
