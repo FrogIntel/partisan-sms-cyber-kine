@@ -1,6 +1,6 @@
 # P-SMS 4115 (Revision 4) — Phone Test Checklist
 
-Install the release APK over the existing 4115 build without uninstalling. Version stays 4.1.0_CyberKine (4115).
+Install the release APK over the existing 4115 build without uninstalling. Version stays 4.1.0_Cyber-Zine (4115).
 Use test contacts only. Do not share backup files that contain real messages.
 
 ## Single-phone tests
